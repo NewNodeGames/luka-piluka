@@ -275,6 +275,28 @@ Open questions for the owner: the keys' bottom edge versus the stage's at small 
 the spacing, or give the stage a larger minimum); whether 546 px of right column is too wide for
 laptops (the stage gives up the width, 404 px at 1024).
 
+## All builds updated; Contagion added, FM-1 SID followed (2026-11-30)
+
+40 repos are followed now; **36 builds play in the app**.
+
+- **Update:** 13 builds changed (AMB-1, Arctic Scream, FRASIL, GR!MM, h1, JIANT, JT-80x0, LOAF BREAKER, Loom,
+  M-Vsynth2, MONK-1, OG Synth, X0X). OG Synth rewrote its history (2.2.0): the local clone was reset to
+  origin/main (its build comes from ogsynth.cc). Loom's fetch reports its `base` submodule's ref gone upstream;
+  its gh-pages build still updated.
+- **h1 0.4.0** changed the code around `ring`, so `patches/h1/` was regenerated (the same rename). Expect this
+  again: the script warns when the patch stops applying.
+- **Contagion** (Kayman18/Contagion): fm1-base (copied in, not a submodule), plays as `x0x`, no browser build.
+  `firmwares/builds/Contagion-web.sh` runs its generators (as `build-firmware.sh`) and `build.py app --web`;
+  its fm1-base copy lacks `web/emu/index.html`, so build.py fails after writing app.wasm and the script
+  checks for the wasm. `build-firmwares.ps1` runs it as `BuildScript = "../builds/Contagion-web.sh"`.
+  Generators leave the clone clean. 8 notes held: ~2 % of a core. **It has no licence file** (all rights
+  reserved by default): the owner was told before this was merged.
+- **FM-1 SID** (joakimeriksson/fm1-sid): followed and documented only. No browser build: its page runs the
+  device package (`web/sidplayer.fwsc`) in fm1-emu. Playing it here would need the emulator path offered on
+  the page again (one at a time, heavy), or a web port of its Dinghy platform (as M-Vsynth2's mv_websim.c).
+- Checked: all 36 load on the page, no errors; Contagion draws, lights, opens pages, takes notes and MIDI.
+  MIDI-note detection unchanged for the updated builds (X0X, MONK-1, Loom never took notes). Not listened to.
+
 ## M-Vsynth2 and JT-80x0 (M-vance): a new adapter, "wsim" (2026-11-26)
 
 38 repos are followed now; **35 builds play in the app**.

@@ -242,6 +242,15 @@ const ARTIFACT_MAP = [
     type: 'local',
     path: 'docs/sim/mvance.wasm',
   },
+  // Added 2026-11-30 (FM-1 SID publishes no browser build: its page emulates the FM-1; cloned and documented only)
+  {
+    // (publishes no browser build: builds/Contagion-web.sh makes one when emcc is installed; without it the
+    // build already in dist/ stays)
+    id: 'Contagion',
+    name: 'Contagion',
+    type: 'local',
+    path: 'app/build/emu/app.wasm',
+  },
 ];
 
 // A WebAssembly custom section (engines skip it): how a build carries what its page inlined

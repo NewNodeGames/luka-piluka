@@ -6,7 +6,7 @@
 > **Interface Family**: `wsim`  
 > **Source Shim**: `sim/mv_websim.c (the platform under Emscripten Asyncify)`  
 > **Build Instructions**: `sim/build.sh; published build: docs/sim/mvsynth2.wasm (committed, served by its Pages)`  
-> **Binary Artifact**: `dist/M-Vsynth2.wasm` (387.3 KB, SHA-256: `f88dc34b58d2e5e2...`)  
+> **Binary Artifact**: `dist/M-Vsynth2.wasm` (395.9 KB, SHA-256: `4361581cc6cc06a0...`)  
 
 ## Overview
 

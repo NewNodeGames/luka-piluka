@@ -6,7 +6,7 @@
 > **Interface Family**: `asyncify`  
 > **Source Shim**: `firmware/src/fm1_web.c`  
 > **Build Instructions**: `web/build_web.sh`  
-> **Binary Artifact**: `dist/Arctic-scream-FM-1.wasm` (652.8 KB, SHA-256: `97497dcdca507a94...`)  
+> **Binary Artifact**: `dist/Arctic-scream-FM-1.wasm` (661.4 KB, SHA-256: `84c345db8e151708...`)  
 
 ## Overview
 

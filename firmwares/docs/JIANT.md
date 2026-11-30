@@ -6,7 +6,7 @@
 > **Interface Family**: `felucca`  
 > **Source Shim**: `web/emu/felucca_web.c`  
 > **Build Instructions**: `web/emu/build.sh; published build: https://juanjiant-bit.github.io/JIANT/emu/felucca.wasm`  
-> **Binary Artifact**: `dist/JIANT.wasm` (1216.3 KB, SHA-256: `2b513407b6b7543b...`)  
+> **Binary Artifact**: `dist/JIANT.wasm` (1226.0 KB, SHA-256: `77b9d5ca56b3c28f...`)  
 
 ## Overview
 
@@ -21,7 +21,7 @@ JIANT firmware for the FM-1 (Felucca-derived), with a browser emulator.
 | **Clock Model** | AudioWorklet frame pull; host calls render per audio block (128 frames / 2.9 ms) |
 | **Sample Rate** | 44,100 Hz stereo interleaved or split float32 arrays |
 | **Display Resolution** | 240 x 240 pixels (RGB565 in device byte order) |
-| **Exported Functions** | 68 exported WebAssembly functions |
+| **Exported Functions** | 77 exported WebAssembly functions |
 | **Imported Symbols** | None (self-contained) |
 
 ## Exported Interface Functions
@@ -54,10 +54,19 @@ JIANT firmware for the FM-1 (Felucca-derived), with a browser emulator.
 | `web_gen_info` | `void` | Exported WebAssembly runtime function |
 | `web_gen_last` | `void` | Exported WebAssembly runtime function |
 | `web_gen_name` | `void` | Exported WebAssembly runtime function |
+| `web_gen_resound` | `void` | Exported WebAssembly runtime function |
+| `web_gen_resound_seed` | `void` | Exported WebAssembly runtime function |
+| `web_gen_resound_undo` | `void` | Exported WebAssembly runtime function |
 | `web_midi_take` | `void` | Exported WebAssembly runtime function |
 | `web_midi_tap` | `void` | Exported WebAssembly runtime function |
 | `web_mix_skip` | `void` | Exported WebAssembly runtime function |
 | `web_play` | `void` | Exported WebAssembly runtime function |
+| `web_pm_cur` | `void` | Exported WebAssembly runtime function |
+| `web_pm_load` | `void` | Exported WebAssembly runtime function |
+| `web_pm_name` | `void` | Exported WebAssembly runtime function |
+| `web_pm_save` | `void` | Exported WebAssembly runtime function |
+| `web_proj_load` | `void` | Exported WebAssembly runtime function |
+| `web_proj_save` | `void` | Exported WebAssembly runtime function |
 | `web_selected_engine` | `void` | Exported WebAssembly runtime function |
 | `web_song_bars` | `void` | Exported WebAssembly runtime function |
 | `web_song_cur` | `void` | Exported WebAssembly runtime function |

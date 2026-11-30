@@ -517,6 +517,33 @@ const FIRMWARES = [
     buildScript: 'sim/build.sh; published build: docs/sim/mvance.wasm (committed, served by its Pages)',
     compiler: 'Emscripten (emcc, -sASYNCIFY)',
   },
+  // Added 2026-11-30
+  {
+    id: 'Contagion',
+    name: 'Contagion',
+    repo: 'Kayman18/Contagion',
+    url: 'https://github.com/Kayman18/Contagion',
+    author: 'Kayman18',
+    license: 'none stated (no licence file; its fm1-base copy: MPL-2.0)',
+    style: 'x0x',
+    description: 'A dual-core, eight-voice wavetable synth with 1,525 factory presets in 14 banks, a 34-table wave cache, a modulation matrix, two generative sequencer modes and USER patch and sequence slots.',
+    sourceShim: 'base/web/emu/emu_web.c (fm1-base, copied into its repository)',
+    buildScript: 'Luka\'s builds/Contagion-web.sh (its generators, then fm1-base tools/build.py app --web): it publishes no browser build',
+    compiler: 'Emscripten (emcc)',
+  },
+  {
+    id: 'fm1-sid',
+    name: 'FM-1 SID',
+    repo: 'joakimeriksson/fm1-sid',
+    url: 'https://github.com/joakimeriksson/fm1-sid',
+    author: 'Joakim Eriksson',
+    license: 'GPL-3.0-only (parts BSD-2-Clause, GPL-2.0-or-later)',
+    style: 'none (no browser build: its page emulates the FM-1)',
+    description: 'A Commodore 64 SID player and tracker: plays SID tunes (all of HVSC from its page) through reSID, and writes songs in a GoatTracker-style editor. Its browser page runs the device package in the fm1-emu emulator, so there is no browser build for Luka to play.',
+    sourceShim: '-',
+    buildScript: 'make firmware (device package: web/sidplayer.fwsc)',
+    compiler: '-',
+  },
 ];
 
 // Well-known function descriptors

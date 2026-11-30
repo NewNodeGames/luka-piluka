@@ -6,7 +6,7 @@
 > **Interface Family**: `x0x`  
 > **Source Shim**: `web/emu/monk_web.c`  
 > **Build Instructions**: `web/emu/build.sh`  
-> **Binary Artifact**: `dist/fm1-monk.wasm` (254.6 KB, SHA-256: `513f560010dfaf33...`)  
+> **Binary Artifact**: `dist/fm1-monk.wasm` (254.6 KB, SHA-256: `b4f09ad92a0c7e85...`)  
 
 ## Overview
 

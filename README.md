@@ -31,7 +31,7 @@ No install, no account, nothing to download first. Best in **Chrome or Edge** on
 ## Start jamming in a minute
 
 1. **Open** [kamil-in.github.io/luka](https://kamil-in.github.io/luka/).
-2. Click the **menu button** (three lines, top left) to open the list of firmwares. There are 35.
+2. Click the **menu button** (three lines, top left) to open the list of firmwares. There are 36.
 3. Press **load** next to one. It fills the first free screen and starts.
    Some firmwares **play by themselves** the moment they start (the ambient and generative ones); Luka loads those
    **stopped** so they do not surprise you. Press **play** on their screen when you want them.
@@ -92,14 +92,14 @@ first one, the firmware's volume) isn't at zero.
 
 ## What to play
 
-Thirty-five firmwares from the FM-1 community, each with its own character. A few ideas to start (each description is a
+Thirty-six firmwares from the FM-1 community, each with its own character. A few ideas to start (each description is a
 summary of what that project says about itself; follow the link in [Credits](#credits) for the real thing):
 
 | If you want... | Try |
 |---|---|
 | **Ambient beds and drones** | AMB-1, Niagara Drift, FRASIL (frozen drones with shimmer reverb), Aisling (dream-harp soundscapes), SATIE-1 (Satie-inspired generative piano), GR!MM, Arctic Scream, Demake (an ambient lofi machine on pedal recordings) |
 | **Beats and bass** | X0X (a 303 bass synth with 808 and 909 drum machines), FMini-1 (a 4-track groovebox), Melodee (909 drums, a sequencer), ATEK 303, LOAF BREAKER (hardcore kicks and chopped breaks), PERF-1 (a groovebox that plays itself while you steer it), JAMTRACK (a backing band that follows your chords) |
-| **A lead to play over it** | MONK-1 (a velocity-sensitive monophonic synth that talks), FiMba-1 (an electric kalimba), ZEN-1 (koto, shakuhachi, erhu, with microtones), S1Vave and OberVave (analogue-modelling synths), OG Synth, JIANT, Golana, M-PYRE (a rock and metal riffbox with guitar samples), Chimera Vocal (a singing human voice), h1 (sixteen instruments, each an animated picture you play), M-Vsynth2 (Synth1's sound, through its open-source recreation Synth2), JT-80x0 (M-vance: a JP-8000-style virtual analog with Super Saw) |
+| **A lead to play over it** | MONK-1 (a velocity-sensitive monophonic synth that talks), FiMba-1 (an electric kalimba), ZEN-1 (koto, shakuhachi, erhu, with microtones), S1Vave and OberVave (analogue-modelling synths), OG Synth, JIANT, Golana, M-PYRE (a rock and metal riffbox with guitar samples), Chimera Vocal (a singing human voice), h1 (sixteen instruments, each an animated picture you play), M-Vsynth2 (Synth1's sound, through its open-source recreation Synth2), JT-80x0 (M-vance: a JP-8000-style virtual analog with Super Saw), Contagion (a wavetable synth with 1,525 presets) |
 | **Something to wander through** | Nachtfahrt (a Berlin-school night drive), Loom (a generative pattern weaver), Mutable Dreams (over 50 oscillator models), CoralFlower (a live arpeggiator), Skiff (a modular patch environment), Blop (one-finger chords and an aquarium), viscera (a four-track tape looper) |
 
 <details>
@@ -173,9 +173,10 @@ Luka is only a player. **Everything you hear was made by other people**, and thi
 <summary><b>The firmwares</b></summary>
 
 Each firmware is the work of its author, published as open source for the **M-VAVE FM-1**. Luka plays the **browser
-build each author published**, unmodified, under that author's own licence. The one exception is **h1**, which
-publishes no browser build: Luka builds it from its source, with one variable renamed so that it compiles for the browser
-([`firmwares/patches/h1/`](firmwares/patches/h1/)). Please visit their projects, star them, read their
+build each author published**, unmodified, under that author's own licence. The two exceptions are **h1** and
+**Contagion**, which publish no browser build: Luka builds them from their source, h1 with one variable renamed so that it
+compiles for the browser ([`firmwares/patches/h1/`](firmwares/patches/h1/)), Contagion as it is
+([`firmwares/builds/`](firmwares/builds/)). Please visit their projects, star them, read their
 manuals, and support them.
 
 | Firmware | Author | Licence | Project |
@@ -192,6 +193,7 @@ manuals, and support them.
 | FMini-1 | Leo Kuroshita ([@kurogedelic](https://github.com/kurogedelic)), Hügelton Instruments | GPL-3.0 | [ruppert/fmini-1](https://github.com/ruppert/fmini-1) |
 | FRASIL | Styves Goupil | MPL-2.0 / GPL-3.0 | [styvesgoupil/frasil](https://github.com/styvesgoupil/frasil) |
 | Golana | Gadlele | GPL-3.0 | [Gadlele/Golana](https://github.com/Gadlele/Golana) |
+| Contagion | Kayman18 | none stated (no licence file) | [Kayman18/Contagion](https://github.com/Kayman18/Contagion) |
 | GR!MM | GRiMMBIENT | GPL-3.0 | [GRiMMBIENT/grimm](https://github.com/GRiMMBIENT/grimm) |
 | h1 (handy-1) | Jake Handy | MIT (fm1-base: MPL-2.0) | [jakehandy/h1](https://github.com/jakehandy/h1) |
 | JT-80x0 (formerly M-vance) | Kris (bk40-home) | GPL-3.0-only | [bk40-home/M-vance](https://github.com/bk40-home/M-vance) |
@@ -219,7 +221,8 @@ manuals, and support them.
 Author names and licences are as recorded when the builds were imported; each project's own page is the authority.
 **SLOOP 3** by isod89 (GPL-3.0, [isod89/sloop3-fm1](https://github.com/isod89/sloop3-fm1)) and **JamesOS** by Aaron Grando
 (GPL-3.0, [aarongrando/JamesOS](https://github.com/aarongrando/JamesOS)) are followed too, but publish no browser build yet, so
-they are not in the app. Two more projects are used for development and testing and are not in the list in the app:
+they are not in the app. So is **FM-1 SID** by Joakim Eriksson (GPL-3.0-only and others, [joakimeriksson/fm1-sid](https://github.com/joakimeriksson/fm1-sid)):
+its own page plays it by emulating the whole FM-1, which this app does not offer. Two more projects are used for development and testing and are not in the list in the app:
 **Felucca** by Hügelton Instruments (GPL-3.0, [hugelton/Felucca](https://github.com/hugelton/Felucca)), the 4-track FM firmware
 that Skiff is based on, and whose packages Luka's emulator was tested against.
 

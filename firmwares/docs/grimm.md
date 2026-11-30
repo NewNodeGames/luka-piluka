@@ -6,7 +6,7 @@
 > **Interface Family**: `asyncify`  
 > **Source Shim**: `firmware/src/fm1_web.c`  
 > **Build Instructions**: `web/build_web.sh`  
-> **Binary Artifact**: `dist/grimm.wasm` (697.3 KB, SHA-256: `fc3b970ca8472482...`)  
+> **Binary Artifact**: `dist/grimm.wasm` (806.5 KB, SHA-256: `1fad55a15e0a6c46...`)  
 
 ## Overview
 

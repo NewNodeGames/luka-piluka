@@ -1,8 +1,8 @@
 # FM-1 Firmware Interface Catalog & Specification
 
-This document provides the complete interface documentation for all 38 community firmwares built for the M-VAVE FM-1 pocket synthesizer, detailing their WebAssembly export and import contracts, control schemas, and audio/video interfaces.
+This document provides the complete interface documentation for all 40 community firmwares built for the M-VAVE FM-1 pocket synthesizer, detailing their WebAssembly export and import contracts, control schemas, and audio/video interfaces.
 
-## Firmware Summary Matrix (38 Firmwares)
+## Firmware Summary Matrix (40 Firmwares)
 
 | Firmware | Repository | Style Family | Wasm Size | Exports | Detailed Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -10,28 +10,28 @@ This document provides the complete interface documentation for all 38 community
 | **Melodee** | [keremimo/melodee](https://github.com/keremimo/melodee) | `melodee` | 1099.5 KB | 15 | [Melodee Interface](docs/melodee.md) |
 | **Skiff** | [illuminus5/skiff](https://github.com/illuminus5/skiff) | `felucca` | 1060.6 KB | 32 | [Skiff Interface](docs/skiff.md) |
 | **Felucca** | [hugelton/Felucca](https://github.com/hugelton/Felucca) | `felucca (emulated / felucca_web core)` | 787.5 KB | 29 | [Felucca Interface](docs/Felucca.md) |
-| **AMB-1** | [charlesvestal/fm1-amb](https://github.com/charlesvestal/fm1-amb) | `x0x` | 115.8 KB | 35 | [AMB-1 Interface](docs/fm1-amb.md) |
+| **AMB-1** | [charlesvestal/fm1-amb](https://github.com/charlesvestal/fm1-amb) | `x0x` | 115.9 KB | 35 | [AMB-1 Interface](docs/fm1-amb.md) |
 | **OberVave** | [zvenson/obervave](https://github.com/zvenson/obervave) | `sim` | 235.1 KB | 28 | [OberVave Interface](docs/obervave.md) |
-| **GR!MM** | [GRiMMBIENT/grimm](https://github.com/GRiMMBIENT/grimm) | `asyncify` | 697.3 KB | 41 | [GR!MM Interface](docs/grimm.md) |
+| **GR!MM** | [GRiMMBIENT/grimm](https://github.com/GRiMMBIENT/grimm) | `asyncify` | 806.5 KB | 41 | [GR!MM Interface](docs/grimm.md) |
 | **X0X** | [charlesvestal/fm1-x0x](https://github.com/charlesvestal/fm1-x0x) | `x0x` | 544.2 KB | 34 | [X0X Interface](docs/fm1-x0x.md) |
 | **Niagara Drift (OMNI)** | [evanyerburgh/niagara-drift](https://github.com/evanyerburgh/niagara-drift) | `x0x` | 373.0 KB | 30 | [Niagara Drift (OMNI) Interface](docs/niagara-drift.md) |
 | **MONK-1** | [charlesvestal/fm1-monk](https://github.com/charlesvestal/fm1-monk) | `x0x` | 254.6 KB | 29 | [MONK-1 Interface](docs/fm1-monk.md) |
-| **Loom** | [charlesvestal/fm1-loom](https://github.com/charlesvestal/fm1-loom) | `x0x` | 1115.2 KB | 52 | [Loom Interface](docs/fm1-loom.md) |
+| **Loom** | [charlesvestal/fm1-loom](https://github.com/charlesvestal/fm1-loom) | `x0x` | 1308.5 KB | 63 | [Loom Interface](docs/fm1-loom.md) |
 | **Mutable Dreams** | [kidbee85-beep/mutable-dreams](https://github.com/kidbee85-beep/mutable-dreams) | `dream` | 836.7 KB | 47 | [Mutable Dreams Interface](docs/mutable-dreams.md) |
-| **FRASIL** | [styvesgoupil/frasil](https://github.com/styvesgoupil/frasil) | `frasil` | 668.3 KB | 58 | [FRASIL Interface](docs/frasil.md) |
+| **FRASIL** | [styvesgoupil/frasil](https://github.com/styvesgoupil/frasil) | `frasil` | 669.4 KB | 58 | [FRASIL Interface](docs/frasil.md) |
 | **CoralFlower** | [FicusFicusov/CoralFlower](https://github.com/FicusFicusov/CoralFlower) | `coralflower` | 609.9 KB | 36 | [CoralFlower Interface](docs/CoralFlower.md) |
 | **S1Vave** | [AndrewGG88/S1Vave](https://github.com/AndrewGG88/S1Vave) | `sim` | 178.9 KB | 28 | [S1Vave Interface](docs/S1Vave.md) |
 | **ZEN-1** | [aceyprime/zen-1](https://github.com/aceyprime/zen-1) | `zen` | 635.6 KB | 46 | [ZEN-1 Interface](docs/zen-1.md) |
-| **Arctic Scream** | [PolarPatch/Arctic-scream-FM-1](https://github.com/PolarPatch/Arctic-scream-FM-1) | `asyncify` | 652.8 KB | 42 | [Arctic Scream Interface](docs/Arctic-scream-FM-1.md) |
+| **Arctic Scream** | [PolarPatch/Arctic-scream-FM-1](https://github.com/PolarPatch/Arctic-scream-FM-1) | `asyncify` | 661.4 KB | 42 | [Arctic Scream Interface](docs/Arctic-scream-FM-1.md) |
 | **FiMba-1** | [jadamsowers/fm1-fimba](https://github.com/jadamsowers/fm1-fimba) | `x0x` | 88.4 KB | 29 | [FiMba-1 Interface](docs/fm1-fimba.md) |
 | **Aisling** | [stephencummins/fm1-aisling](https://github.com/stephencummins/fm1-aisling) | `x0x` | 412.6 KB | 33 | [Aisling Interface](docs/fm1-aisling.md) |
 | **SATIE-1** | [OCKM-STUDIO/SATIE-1](https://github.com/OCKM-STUDIO/SATIE-1) | `x0x` | 467.2 KB | 23 | [SATIE-1 Interface](docs/SATIE-1.md) |
 | **Nachtfahrt** | [FartyPants/fm1-nachtfahrt](https://github.com/FartyPants/fm1-nachtfahrt) | `x0x` | 447.4 KB | 27 | [Nachtfahrt Interface](docs/fm1-nachtfahrt.md) |
-| **OG Synth** | [mikejohnsonbeats/OG-Synth-source](https://github.com/mikejohnsonbeats/OG-Synth-source) | `x0x` | 1063.4 KB | 164 | [OG Synth Interface](docs/OG-Synth-source.md) |
+| **OG Synth** | [mikejohnsonbeats/OG-Synth-source](https://github.com/mikejohnsonbeats/OG-Synth-source) | `x0x` | 1099.3 KB | 75 | [OG Synth Interface](docs/OG-Synth-source.md) |
 | **ATEK 303** | [animatek/FM1-Animatek](https://github.com/animatek/FM1-Animatek) | `x0x` | 131.7 KB | 35 | [ATEK 303 Interface](docs/FM1-Animatek.md) |
-| **JIANT** | [juanjiant-bit/JIANT](https://github.com/juanjiant-bit/JIANT) | `felucca` | 1216.3 KB | 68 | [JIANT Interface](docs/JIANT.md) |
+| **JIANT** | [juanjiant-bit/JIANT](https://github.com/juanjiant-bit/JIANT) | `felucca` | 1226.0 KB | 77 | [JIANT Interface](docs/JIANT.md) |
 | **Golana** | [Gadlele/Golana](https://github.com/Gadlele/Golana) | `felucca` | 501.2 KB | 29 | [Golana Interface](docs/Golana.md) |
-| **LOAF BREAKER** | [FLEXOR-R/loaf-breaker](https://github.com/FLEXOR-R/loaf-breaker) | `x0x` | 825.2 KB | 35 | [LOAF BREAKER Interface](docs/loaf-breaker.md) |
+| **LOAF BREAKER** | [FLEXOR-R/loaf-breaker](https://github.com/FLEXOR-R/loaf-breaker) | `x0x` | 932.2 KB | 35 | [LOAF BREAKER Interface](docs/loaf-breaker.md) |
 | **Blop** | [OSR-Experiment/OSR-1](https://github.com/OSR-Experiment/OSR-1) | `x0x` | 1387.0 KB | 33 | [Blop Interface](docs/OSR-1.md) |
 | **JAMTRACK** | [Philip-Bos/jamtrack-fm1](https://github.com/Philip-Bos/jamtrack-fm1) | `x0x` | 563.1 KB | 35 | [JAMTRACK Interface](docs/jamtrack-fm1.md) |
 | **PERF-1** | [deamonSLINKY/PERF-1](https://github.com/deamonSLINKY/PERF-1) | `x0x` | 865.5 KB | 65 | [PERF-1 Interface](docs/PERF-1.md) |
@@ -41,9 +41,11 @@ This document provides the complete interface documentation for all 38 community
 | **viscera** | [De-Pattern/viscera](https://github.com/De-Pattern/viscera) | `viscera` | 202.9 KB | 51 | [viscera Interface](docs/viscera.md) |
 | **SLOOP 3** | [isod89/sloop3-fm1](https://github.com/isod89/sloop3-fm1) | `none (no browser build: installer and editor only)` | N/A | 0 | [SLOOP 3 Interface](docs/sloop3-fm1.md) |
 | **JamesOS** | [aarongrando/JamesOS](https://github.com/aarongrando/JamesOS) | `none (no browser build)` | N/A | 0 | [JamesOS Interface](docs/JamesOS.md) |
-| **h1** | [jakehandy/h1](https://github.com/jakehandy/h1) | `x0x` | 566.2 KB | 35 | [h1 Interface](docs/h1.md) |
-| **M-Vsynth2** | [bk40-home/M-Vsynth2](https://github.com/bk40-home/M-Vsynth2) | `wsim` | 387.3 KB | 17 | [M-Vsynth2 Interface](docs/M-Vsynth2.md) |
-| **JT-80x0 (M-vance)** | [bk40-home/M-vance](https://github.com/bk40-home/M-vance) | `wsim` | 381.4 KB | 29 | [JT-80x0 (M-vance) Interface](docs/M-vance.md) |
+| **h1** | [jakehandy/h1](https://github.com/jakehandy/h1) | `x0x` | 549.0 KB | 35 | [h1 Interface](docs/h1.md) |
+| **M-Vsynth2** | [bk40-home/M-Vsynth2](https://github.com/bk40-home/M-Vsynth2) | `wsim` | 395.9 KB | 17 | [M-Vsynth2 Interface](docs/M-Vsynth2.md) |
+| **JT-80x0 (M-vance)** | [bk40-home/M-vance](https://github.com/bk40-home/M-vance) | `wsim` | 383.2 KB | 29 | [JT-80x0 (M-vance) Interface](docs/M-vance.md) |
+| **Contagion** | [Kayman18/Contagion](https://github.com/Kayman18/Contagion) | `x0x` | 562.4 KB | 34 | [Contagion Interface](docs/Contagion.md) |
+| **FM-1 SID** | [joakimeriksson/fm1-sid](https://github.com/joakimeriksson/fm1-sid) | `none (no browser build: its page emulates the FM-1)` | N/A | 0 | [FM-1 SID Interface](docs/fm1-sid.md) |
 
 ---
 
