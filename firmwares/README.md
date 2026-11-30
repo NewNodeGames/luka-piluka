@@ -21,7 +21,7 @@ You can run the entire workflow in **one click**:
 2. **Generates / Retrieves Native Web WASM**:
    - Executes repo build instructions if compilation tools (`emcc`, `clang`, `wasi-sdk`, `zig`) are installed on the host.
    - Reliably extracts and verifies the official native web WebAssembly artifact produced by the repo's instructions (from repository paths, build branches, or release artifacts).
-   - Places all 37 output WASM binaries in `firmwares/dist/`.
+   - Places all 38 output WASM binaries in `firmwares/dist/`.
 3. **Generates Full Interface Documentation**:
    - Dynamically reflects exported and imported WebAssembly functions from each binary.
    - Generates individual specification documents in `firmwares/docs/<firmware>.md`.
@@ -73,7 +73,22 @@ You can run the entire workflow in **one click**:
 | **M-Vsynth2** | [bk40-home/M-Vsynth2](https://github.com/bk40-home/M-Vsynth2) | `main` | `wsim` |
 | **JT-80x0** (formerly M-vance) | [bk40-home/M-vance](https://github.com/bk40-home/M-vance) | `main` | `wsim` |
 | **Contagion** | [Kayman18/Contagion](https://github.com/Kayman18/Contagion) | `main` | `x0x` (built here, see below) |
-| **FM-1 SID** | [joakimeriksson/fm1-sid](https://github.com/joakimeriksson/fm1-sid) | `main` | none (no browser build: its page emulates the FM-1) |
+| **FM-1 SID** | [joakimeriksson/fm1-sid](https://github.com/joakimeriksson/fm1-sid) | `main` | `x0x` (built here, see below) |
+
+### FM-1 SID: built here, on a host of Luka's own
+
+FM-1 SID publishes no browser build: its own page emulates the whole FM-1. But it is also an **fm1-dock module**
+(`dock/fm1sid_module.c`: all of the firmware behind fm1-dock's small module interface), and
+[`builds/fm1-sid/fm1sid_web.c`](builds/fm1-sid/fm1sid_web.c) is a host for that interface which gives the page
+fm1-base's web interface, so it plays as `x0x`, lights and saves included (its settings, and its songs in 16 slots of 3
+banks). Nothing of fm1-sid is changed. [`builds/fm1-sid/build.sh`](builds/fm1-sid/build.sh) fetches what its
+`tools/fetch_ext.sh` would: **reSID 0.16** (from the copy in Ubuntu's `sidplay-libs` 2.1.1 source, sha256 checked: the
+script's own source, www.zimmers.net, may not be reachable), `m6502.h`, and **fm1-dock** (its headers) next to fm1-sid;
+makes the assets, the comb tables and the tune pack (GoatTracker 2's ten example songs, as its own firmware carries);
+and builds with `emcc`/`em++`. Two things a single-threaded host has to do differently: the app waits for the audio
+interrupt in places (`fm1_delay_ms` spins on `ms()`), so the host's clock moves on when it is asked thousands of times in
+a row; and the host's own file-scope names are all `w_`-prefixed, since C merges two `static` tentative definitions
+of the same name (FM-1 SID's `last_draw` was one).
 
 ### Contagion: built here
 
@@ -128,11 +143,11 @@ firmwares/
 │   ├── SATIE-1.md
 │   ├── skiff.md
 │   └── zen-1.md
-├── builds/                       # Luka's own build scripts for firmwares with no browser build (Contagion)
+├── builds/                       # Luka's own builds for firmwares with no browser build (Contagion, fm1-sid/)
 ├── patches/                      # Luka's own changes to a firmware, applied after each update (h1)
 │   └── h1/*.patch
 ├── dist/                         # Web native WASM binaries & machine-readable manifest
-│   ├── *.wasm (37 binaries)
+│   ├── *.wasm (38 binaries)
 │   └── manifest.json
 └── [cloned repositories: 21 firmware source repos]
 ```

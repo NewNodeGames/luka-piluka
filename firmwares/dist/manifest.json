@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T01:11:50.627Z",
+  "generated_at": "2026-11-30T01:34:48.622Z",
   "count": 40,
   "builds": [
     {
@@ -2237,14 +2237,39 @@
       "license": "GPL-3.0-only (parts BSD-2-Clause, GPL-2.0-or-later)",
       "branch": "main",
       "commit": "b0b1f555be4474d54b9b886796f206ddf751efe2",
-      "style": "none (no browser build: its page emulates the FM-1)",
+      "style": "x0x",
       "file": "fm1-sid.wasm",
-      "size": 0,
-      "sha256": "",
-      "available": false,
-      "exports_count": 0,
+      "size": 338672,
+      "sha256": "30336d49abda7a30df8054dc79b754389115d90b08f5a96666fe5050a1f05caf",
+      "available": true,
+      "exports_count": 24,
       "imports_count": 0,
-      "exports": [],
+      "exports": [
+        "emscripten_stack_get_current",
+        "setThrew",
+        "web_blits",
+        "web_boot",
+        "web_buttons",
+        "web_dim_buttons",
+        "web_dim_keys",
+        "web_enc",
+        "web_fb",
+        "web_keys",
+        "web_lit_buttons",
+        "web_lit_keys",
+        "web_master",
+        "web_midi_in",
+        "web_nobj",
+        "web_now",
+        "web_out_l",
+        "web_out_r",
+        "web_render",
+        "web_store",
+        "web_store_len",
+        "web_store_max",
+        "web_store_set_len",
+        "web_store_writes"
+      ],
       "imports": []
     }
   ]

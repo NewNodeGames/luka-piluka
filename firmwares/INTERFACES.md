@@ -45,7 +45,7 @@ This document provides the complete interface documentation for all 40 community
 | **M-Vsynth2** | [bk40-home/M-Vsynth2](https://github.com/bk40-home/M-Vsynth2) | `wsim` | 395.9 KB | 17 | [M-Vsynth2 Interface](docs/M-Vsynth2.md) |
 | **JT-80x0 (M-vance)** | [bk40-home/M-vance](https://github.com/bk40-home/M-vance) | `wsim` | 383.2 KB | 29 | [JT-80x0 (M-vance) Interface](docs/M-vance.md) |
 | **Contagion** | [Kayman18/Contagion](https://github.com/Kayman18/Contagion) | `x0x` | 562.4 KB | 34 | [Contagion Interface](docs/Contagion.md) |
-| **FM-1 SID** | [joakimeriksson/fm1-sid](https://github.com/joakimeriksson/fm1-sid) | `none (no browser build: its page emulates the FM-1)` | N/A | 0 | [FM-1 SID Interface](docs/fm1-sid.md) |
+| **FM-1 SID** | [joakimeriksson/fm1-sid](https://github.com/joakimeriksson/fm1-sid) | `x0x` | 330.7 KB | 24 | [FM-1 SID Interface](docs/fm1-sid.md) |
 
 ---
 

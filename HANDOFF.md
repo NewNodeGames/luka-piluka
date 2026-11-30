@@ -277,7 +277,7 @@ laptops (the stage gives up the width, 404 px at 1024).
 
 ## All builds updated; Contagion added, FM-1 SID followed (2026-11-30)
 
-40 repos are followed now; **36 builds play in the app**.
+40 repos are followed now; **37 builds play in the app**.
 
 - **Update:** 13 builds changed (AMB-1, Arctic Scream, FRASIL, GR!MM, h1, JIANT, JT-80x0, LOAF BREAKER, Loom,
   M-Vsynth2, MONK-1, OG Synth, X0X). OG Synth rewrote its history (2.2.0): the local clone was reset to
@@ -291,9 +291,15 @@ laptops (the stage gives up the width, 404 px at 1024).
   checks for the wasm. `build-firmwares.ps1` runs it as `BuildScript = "../builds/Contagion-web.sh"`.
   Generators leave the clone clean. 8 notes held: ~2 % of a core. **It has no licence file** (all rights
   reserved by default): the owner was told before this was merged.
-- **FM-1 SID** (joakimeriksson/fm1-sid): followed and documented only. No browser build: its page runs the
-  device package (`web/sidplayer.fwsc`) in fm1-emu. Playing it here would need the emulator path offered on
-  the page again (one at a time, heavy), or a web port of its Dinghy platform (as M-Vsynth2's mv_websim.c).
+- **FM-1 SID** (joakimeriksson/fm1-sid): no browser build (its page runs the device package in fm1-emu), but it
+  is also an **fm1-dock module** (`dock/fm1sid_module.c`: init / render / draw / ui / midi). Luka's own host for
+  that interface, `firmwares/builds/fm1-sid/fm1sid_web.c`, gives fm1-base's web interface, so it plays as `x0x`
+  (lights, MIDI, saves: settings + 16 song slots x 3 banks as web_store objects). `builds/fm1-sid/build.sh` fetches
+  reSID 0.16 (from Ubuntu's sidplay-libs 2.1.1 orig tarball, sha256 checked; the owner declined allowing
+  www.zimmers.net), m6502.h, and fm1-dock (headers) into `firmwares/fm1-dock`, then emcc/em++. Gotchas: the app's
+  `fm1_delay_ms` spins on `ms()` waiting for the audio ISR, so the host's ms() moves on after 4096 calls in a row
+  with no render; and C merged the host's `static last_draw` with the app's (tentative definitions), so every host
+  name is `w_`-prefixed. Starts by itself (plays Dojo), so it loads stopped; ~2 % of a core.
 - Checked: all 36 load on the page, no errors; Contagion draws, lights, opens pages, takes notes and MIDI.
   MIDI-note detection unchanged for the updated builds (X0X, MONK-1, Loom never took notes). Not listened to.
 

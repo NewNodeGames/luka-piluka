@@ -538,11 +538,11 @@ const FIRMWARES = [
     url: 'https://github.com/joakimeriksson/fm1-sid',
     author: 'Joakim Eriksson',
     license: 'GPL-3.0-only (parts BSD-2-Clause, GPL-2.0-or-later)',
-    style: 'none (no browser build: its page emulates the FM-1)',
-    description: 'A Commodore 64 SID player and tracker: plays SID tunes (all of HVSC from its page) through reSID, and writes songs in a GoatTracker-style editor. Its browser page runs the device package in the fm1-emu emulator, so there is no browser build for Luka to play.',
-    sourceShim: '-',
-    buildScript: 'make firmware (device package: web/sidplayer.fwsc)',
-    compiler: '-',
+    style: 'x0x',
+    description: 'C64 music: a 6510 runs each tune\'s own code and reSID plays it, a GoatTracker 2 editor on the device itself, a SID synth with a sequencer and effects, and keys that play along with any tune. Here with GoatTracker 2\'s ten example songs, as its own firmware carries them.',
+    sourceShim: 'its fm1-dock module (dock/fm1sid_module.c) on Luka\'s host (builds/fm1-sid/fm1sid_web.c), which gives fm1-base\'s web interface',
+    buildScript: 'Luka\'s builds/fm1-sid/build.sh (reSID 0.16 from Ubuntu\'s sidplay-libs source, m6502.h, fm1-dock\'s headers): it publishes no browser build',
+    compiler: 'Emscripten (emcc, em++)',
   },
 ];
 

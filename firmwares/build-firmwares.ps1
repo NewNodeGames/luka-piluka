@@ -35,7 +35,7 @@
       - M-Vsynth2 (bk40-home/M-Vsynth2)
       - M-vance (bk40-home/M-vance, now named JT-80x0)
       - Contagion (Kayman18/Contagion: built here for the browser, by builds/Contagion-web.sh)
-      - fm1-sid (joakimeriksson/fm1-sid: no browser build; followed and documented only)
+      - fm1-sid (joakimeriksson/fm1-sid: built here for the browser, by builds/fm1-sid/build.sh)
 
 .EXAMPLE
     .\build-firmwares.ps1
@@ -110,8 +110,9 @@ $repos = @(
     @{ Id = "M-vance"; Name = "JT-80x0 (M-vance)"; Url = "https://github.com/bk40-home/M-vance.git"; BuildScript = "" },
     # (publishes no browser build: fm1-base's web emulator is built by Luka's own script, which needs emcc)
     @{ Id = "Contagion"; Name = "Contagion"; Url = "https://github.com/Kayman18/Contagion.git"; BuildScript = "../builds/Contagion-web.sh" },
-    # (its browser page emulates the whole FM-1 running its device package: no browser build to play)
-    @{ Id = "fm1-sid"; Name = "FM-1 SID"; Url = "https://github.com/joakimeriksson/fm1-sid.git"; BuildScript = "" }
+    # (publishes no browser build, its page emulates the whole FM-1: its fm1-dock module is built on Luka's own host,
+    # builds/fm1-sid/, which needs emcc; it fetches reSID, m6502.h and fm1-dock itself)
+    @{ Id = "fm1-sid"; Name = "FM-1 SID"; Url = "https://github.com/joakimeriksson/fm1-sid.git"; BuildScript = "../builds/fm1-sid/build.sh" }
 )
 
 # Luka's own changes to a firmware, kept as patches/<Id>/*.patch: taken off before an update, so the
