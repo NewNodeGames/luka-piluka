@@ -275,6 +275,58 @@ Open questions for the owner: the keys' bottom edge versus the stage's at small 
 the spacing, or give the stage a larger minimum); whether 546 px of right column is too wide for
 laptops (the stage gives up the width, 404 px at 1024).
 
+## All builds updated; Contagion added, FM-1 SID followed (2026-11-30)
+
+40 repos are followed now; **37 builds play in the app**.
+
+- **Update:** 13 builds changed (AMB-1, Arctic Scream, FRASIL, GR!MM, h1, JIANT, JT-80x0, LOAF BREAKER, Loom,
+  M-Vsynth2, MONK-1, OG Synth, X0X). OG Synth rewrote its history (2.2.0): the local clone was reset to
+  origin/main (its build comes from ogsynth.cc). Loom's fetch reports its `base` submodule's ref gone upstream;
+  its gh-pages build still updated.
+- **h1 0.4.0** changed the code around `ring`, so `patches/h1/` was regenerated (the same rename). Expect this
+  again: the script warns when the patch stops applying.
+- **Contagion** (Kayman18/Contagion): fm1-base (copied in, not a submodule), plays as `x0x`, no browser build.
+  `firmwares/builds/Contagion-web.sh` runs its generators (as `build-firmware.sh`) and `build.py app --web`;
+  its fm1-base copy lacks `web/emu/index.html`, so build.py fails after writing app.wasm and the script
+  checks for the wasm. `build-firmwares.ps1` runs it as `BuildScript = "../builds/Contagion-web.sh"`.
+  Generators leave the clone clean. 8 notes held: ~2 % of a core. **It has no licence file** (all rights
+  reserved by default): the owner was told before this was merged.
+- **FM-1 SID** (joakimeriksson/fm1-sid): no browser build (its page runs the device package in fm1-emu), but it
+  is also an **fm1-dock module** (`dock/fm1sid_module.c`: init / render / draw / ui / midi). Luka's own host for
+  that interface, `firmwares/builds/fm1-sid/fm1sid_web.c`, gives fm1-base's web interface, so it plays as `x0x`
+  (lights, MIDI, saves: settings + 16 song slots x 3 banks as web_store objects). `builds/fm1-sid/build.sh` fetches
+  reSID 0.16 (from Ubuntu's sidplay-libs 2.1.1 orig tarball, sha256 checked; the owner declined allowing
+  www.zimmers.net), m6502.h, and fm1-dock (headers) into `firmwares/fm1-dock`, then emcc/em++. Gotchas: the app's
+  `fm1_delay_ms` spins on `ms()` waiting for the audio ISR, so the host's ms() moves on after 4096 calls in a row
+  with no render; and C merged the host's `static last_draw` with the app's (tentative definitions), so every host
+  name is `w_`-prefixed. Starts by itself (plays Dojo), so it loads stopped; ~2 % of a core.
+- Checked: all 36 load on the page, no errors; Contagion draws, lights, opens pages, takes notes and MIDI.
+  MIDI-note detection unchanged for the updated builds (X0X, MONK-1, Loom never took notes). Not listened to.
+
+## M-Vsynth2 and JT-80x0 (M-vance): a new adapter, "wsim" (2026-11-26)
+
+38 repos are followed now; **35 builds play in the app**.
+
+- **M-Vsynth2** and **JT-80x0** (bk40-home; JT-80x0 was M-vance, renamed 23 Nov, same repo): both Dinghy
+  (Felucca) based, each with a web simulator (`sim/mv_websim.c`) built by Emscripten for its own page and
+  committed in `docs/sim/` (what their Pages serve: M-Vsynth2's workflow rebuilds it, M-vance's ships it as
+  committed). Taken from there, as published; not built here (`sim/build.sh` writes into `docs/`, and the
+  clone would then not fast-forward). M-vance's source has commits after its sim (runtime audio rate, the
+  VIBE FM port P2/P3: work for other hardware), not in its published sim yet.
+- New family/style `wsim` (`native-kinds.js`) and `Wsim` in `native-worklet.js` (an OWN class). It stands
+  in for Emscripten's generated script: `__wasm_call_ctors`, then `main(0,0)`, whose loop fills a 2048-frame
+  ring and then calls `emscripten_sleep`, which `Wsim` unwinds (Asyncify, its own 64 KiB data from the
+  build's `malloc`); each block rewinds into it once and `wsim_pull`s 128 frames. `emscripten_resize_heap`
+  grows the memory. `startOwn` now lets an OWN class add imports (`Own.imports(imports, late)`, with
+  `late.x`/`late.own` filled in once made). Panel ids are this panel's own; keys as one mask (held HOLD_MS
+  between changes), buttons one at a time, encoders by detents; screen RGB565 host order; MASTER the page's.
+  **No lights and no saves**: mv_websim.c does not give them out yet (TODO there); its storage is RAM, so
+  programs saved last while it plays, as on its own page. Latency: the ring stays near full, ~46 ms.
+- `self-start.mjs` knows `wsim_midi`. Neither starts by itself; both take MIDI notes.
+- Checked: in Node (silent idle, a key sounds, MIDI notes, screen; one 6.7 ms block for M-vance at the first
+  fill); on the page: both load, draw, open LFO pages, PRESETS changes the program, both at once; all 35
+  load. Not listened to.
+
 ## All builds updated; h1 added, built here (2026-11-26)
 
 36 repos are followed now; **33 builds play in the app**.

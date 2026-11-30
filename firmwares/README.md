@@ -1,6 +1,6 @@
 # FM-1 Community Firmwares Automation & Interface Documentation
 
-This directory contains the automated single-click tooling to clone, update, build, and document all 36 community firmwares for the M-VAVE FM-1 pocket synthesizer.
+This directory contains the automated single-click tooling to clone, update, build, and document all 40 community firmwares for the M-VAVE FM-1 pocket synthesizer.
 
 ## Single-Click Execution
 
@@ -17,11 +17,11 @@ You can run the entire workflow in **one click**:
 
 ### What the Script Does Automatically
 
-1. **Clones & Updates**: Loops through all 36 community repositories, clones any missing ones, fetches every branch (some builds come from `gh-pages`), switches to each repository's own default branch and fast-forwards it. Luka's own changes to a firmware (`patches/<id>/*.patch`) are taken off before the update and put back on after it.
+1. **Clones & Updates**: Loops through all 40 community repositories, clones any missing ones, fetches every branch (some builds come from `gh-pages`), switches to each repository's own default branch and fast-forwards it. Luka's own changes to a firmware (`patches/<id>/*.patch`) are taken off before the update and put back on after it.
 2. **Generates / Retrieves Native Web WASM**:
    - Executes repo build instructions if compilation tools (`emcc`, `clang`, `wasi-sdk`, `zig`) are installed on the host.
    - Reliably extracts and verifies the official native web WebAssembly artifact produced by the repo's instructions (from repository paths, build branches, or release artifacts).
-   - Places all 34 output WASM binaries in `firmwares/dist/`.
+   - Places all 38 output WASM binaries in `firmwares/dist/`.
 3. **Generates Full Interface Documentation**:
    - Dynamically reflects exported and imported WebAssembly functions from each binary.
    - Generates individual specification documents in `firmwares/docs/<firmware>.md`.
@@ -30,7 +30,7 @@ You can run the entire workflow in **one click**:
 
 ---
 
-## Repositories Covered (36 Firmwares)
+## Repositories Covered (40 Firmwares)
 
 | Firmware | Repository | Branch | Interface Style |
 | :--- | :--- | :--- | :--- |
@@ -70,6 +70,33 @@ You can run the entire workflow in **one click**:
 | **SLOOP 3** | [isod89/sloop3-fm1](https://github.com/isod89/sloop3-fm1) | `main` | none (no browser build) |
 | **JamesOS** | [aarongrando/JamesOS](https://github.com/aarongrando/JamesOS) | `main` | none (no browser build) |
 | **h1** | [jakehandy/h1](https://github.com/jakehandy/h1) | `main` | `x0x` (built here, see below) |
+| **M-Vsynth2** | [bk40-home/M-Vsynth2](https://github.com/bk40-home/M-Vsynth2) | `main` | `wsim` |
+| **JT-80x0** (formerly M-vance) | [bk40-home/M-vance](https://github.com/bk40-home/M-vance) | `main` | `wsim` |
+| **Contagion** | [Kayman18/Contagion](https://github.com/Kayman18/Contagion) | `main` | `x0x` (built here, see below) |
+| **FM-1 SID** | [joakimeriksson/fm1-sid](https://github.com/joakimeriksson/fm1-sid) | `main` | `x0x` (built here, see below) |
+
+### FM-1 SID: built here, on a host of Luka's own
+
+FM-1 SID publishes no browser build: its own page emulates the whole FM-1. But it is also an **fm1-dock module**
+(`dock/fm1sid_module.c`: all of the firmware behind fm1-dock's small module interface), and
+[`builds/fm1-sid/fm1sid_web.c`](builds/fm1-sid/fm1sid_web.c) is a host for that interface which gives the page
+fm1-base's web interface, so it plays as `x0x`, lights and saves included (its settings, and its songs in 16 slots of 3
+banks). Nothing of fm1-sid is changed. [`builds/fm1-sid/build.sh`](builds/fm1-sid/build.sh) fetches what its
+`tools/fetch_ext.sh` would: **reSID 0.16** (from the copy in Ubuntu's `sidplay-libs` 2.1.1 source, sha256 checked: the
+script's own source, www.zimmers.net, may not be reachable), `m6502.h`, and **fm1-dock** (its headers) next to fm1-sid;
+makes the assets, the comb tables and the tune pack (GoatTracker 2's ten example songs, as its own firmware carries);
+and builds with `emcc`/`em++`. Two things a single-threaded host has to do differently: the app waits for the audio
+interrupt in places (`fm1_delay_ms` spins on `ms()`), so the host's clock moves on when it is asked thousands of times in
+a row; and the host's own file-scope names are all `w_`-prefixed, since C merges two `static` tentative definitions
+of the same name (FM-1 SID's `last_draw` was one).
+
+### Contagion: built here
+
+Contagion is an fm1-base app (fm1-base copied into its repository) and publishes no browser build.
+[`builds/Contagion-web.sh`](builds/Contagion-web.sh) runs its generators as its `build-firmware.sh` does, then fm1-base's
+`tools/build.py app --web` (a recent `emcc`). Its copy of fm1-base leaves out the emulator's demo page, so `build.py` stops
+once `app.wasm` is written; the script checks for the wasm and goes on. Without `emcc` the build already in
+`dist/Contagion.wasm` stays. It has **no licence file** (its fm1-base copy is MPL-2.0).
 
 ### h1: built here, with a patch
 
@@ -92,9 +119,9 @@ firmwares/
 ├── build-firmwares.ps1           # Main PowerShell automation script
 ├── extract-artifacts.mjs         # Verified WASM artifact extraction & retrieval
 ├── generate-interface-docs.mjs   # WebAssembly reflection & markdown generator
-├── INTERFACES.md                 # Master interface specification and comparison catalog (36 firmwares)
+├── INTERFACES.md                 # Master interface specification and comparison catalog (40 firmwares)
 ├── README.md                     # This documentation
-├── docs/                         # Detailed interface specifications for all 36 firmwares
+├── docs/                         # Detailed interface specifications for all 40 firmwares
 │   ├── Arctic-scream-FM-1.md
 │   ├── CoralFlower.md
 │   ├── Felucca.md
@@ -116,10 +143,11 @@ firmwares/
 │   ├── SATIE-1.md
 │   ├── skiff.md
 │   └── zen-1.md
+├── builds/                       # Luka's own builds for firmwares with no browser build (Contagion, fm1-sid/)
 ├── patches/                      # Luka's own changes to a firmware, applied after each update (h1)
 │   └── h1/*.patch
 ├── dist/                         # Web native WASM binaries & machine-readable manifest
-│   ├── *.wasm (34 binaries)
+│   ├── *.wasm (38 binaries)
 │   └── manifest.json
 └── [cloned repositories: 21 firmware source repos]
 ```

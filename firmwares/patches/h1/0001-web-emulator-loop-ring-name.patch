@@ -3,10 +3,10 @@ file and keeps its audio output in a global named "ring"; app.c's loop store had
 emulator did not compile. The loop store is renamed loop_ring here; nothing else changes.
 
 diff --git a/app/app.c b/app/app.c
-index a18b255..0e6a8d1 100644
+index 63aa56e..4294393 100644
 --- a/app/app.c
 +++ b/app/app.c
-@@ -269,7 +269,7 @@ static struct {
+@@ -271,7 +271,7 @@ static struct {
      uint32_t wait;                       /* frames the loop has been dirty: a save begins a moment after */
      uint32_t gen;                        /* h1_loop_gen when it began: h1_loop is the engine's own memory, so a
                                            * take recorded meanwhile moves its events, and that save is dropped */
@@ -15,7 +15,7 @@ index a18b255..0e6a8d1 100644
  #define RING_WAIT 20u                    /* (a third of a second: the save keeps clear of the take's own close) */
  static const uint8_t *ring_src;          /* the blob being written, as h1_loop gave it: it holds until a take
                                            * records again (then the loop is dirty again, and saved anew) */
-@@ -334,7 +334,7 @@ static void ring_erase(int slot)
+@@ -339,7 +339,7 @@ static void ring_erase(int slot)
      for (k = 0; k < RING_SECT; k++)
          if (plat_data_erase(ring_off(slot) + k * 4096u) != 0)
              break;
@@ -24,7 +24,7 @@ index a18b255..0e6a8d1 100644
  }
  
  /* at start, before the sound: the newest whole loop, or 0 */
-@@ -342,39 +342,39 @@ static const uint8_t *ring_start(uint32_t *len)
+@@ -347,39 +347,39 @@ static const uint8_t *ring_start(uint32_t *len)
  {
      uint32_t at, n, s, best = 0;
      int i;
@@ -80,7 +80,7 @@ index a18b255..0e6a8d1 100644
  }
  
  static int er_slot = -1;
-@@ -384,8 +384,8 @@ static uint32_t er_k;
+@@ -389,8 +389,8 @@ static uint32_t er_k;
  static void ring_step(void)
  {
      int i;
@@ -91,15 +91,15 @@ index a18b255..0e6a8d1 100644
          if (n) {
              static uint8_t page[RING_PAGE];      /* (a page copied out first: what is written is what the CRC
                                                    * covers, even where the engine's bytes move meanwhile) */
-@@ -393,55 +393,55 @@ static void ring_step(void)
+@@ -398,42 +398,42 @@ static void ring_step(void)
              if (n > RING_PAGE)
                  n = RING_PAGE;
              for (k = 0; k < n; k++)
--                page[k] = ring_src[ring.at + k];
+-                page[k] = ring.at + k < ring_n1 ? ring_src[ring.at + k] : ring_song[ring.at + k - ring_n1];
 -            ring.crc = crc32_run(ring.crc, page, n);
 -            if (plat_data_write(off + RING_BODY + ring.at, page, n) != 0) {
 -                ring.at += n;                    /* (a failed write: given up, the save tried anew) */
-+                page[k] = ring_src[loop_ring.at + k];
++                page[k] = loop_ring.at + k < ring_n1 ? ring_src[loop_ring.at + k] : ring_song[loop_ring.at + k - ring_n1];
 +            loop_ring.crc = crc32_run(loop_ring.crc, page, n);
 +            if (plat_data_write(off + RING_BODY + loop_ring.at, page, n) != 0) {
 +                loop_ring.at += n;                    /* (a failed write: given up, the save tried anew) */
@@ -134,6 +134,7 @@ index a18b255..0e6a8d1 100644
 +                    loop_ring.cur = loop_ring.to;
 +                    loop_ring.cur_at = loop_ring.to_at;
 +                    loop_ring.seq++;
+                     ring_force = 0;
                      h1_loop_saved();
                  }
              } else
@@ -144,14 +145,16 @@ index a18b255..0e6a8d1 100644
          }
          return;
      }
-     if (!h1_loop_dirty())
+     if (!h1_loop_dirty() && !ring_force)
 -        ring.wait = 0;
 -    else if (++ring.wait > RING_WAIT) {
 +        loop_ring.wait = 0;
 +    else if (++loop_ring.wait > RING_WAIT) {
-         uint32_t size, gen = h1_loop_gen();
+         uint32_t size, sn, gen = h1_loop_gen();
          const uint8_t *p = (const uint8_t *)h1_loop(&size);
-         if (!size || size > RING_MAX)
+         ring_song = (const uint8_t *)h1_song(&sn);
+@@ -442,15 +442,15 @@ static void ring_step(void)
+         if (sn == size || size > RING_MAX)
              return;
          for (i = 0; i < (int)RING_SLOTS; i++) {  /* the slot holding the loop first, then the others */
 -            int sl = ring.cur >= 0 ? (ring.cur + i) % (int)RING_SLOTS : i;
@@ -174,7 +177,7 @@ index a18b255..0e6a8d1 100644
                  return;
              }
          }
-@@ -452,17 +452,17 @@ static void ring_step(void)
+@@ -461,17 +461,17 @@ static void ring_step(void)
      if (h1_loop_quiet() && h1_silent()) {
          if (er_slot < 0)
              for (i = 0; i < (int)RING_SLOTS; i++)
@@ -195,7 +198,7 @@ index a18b255..0e6a8d1 100644
              er_slot = -1;
          }
      }
-@@ -471,9 +471,9 @@ static void ring_step(void)
+@@ -480,9 +480,9 @@ static void ring_step(void)
  #ifdef PLAT_HOST
  static void ring_dump(void)
  {

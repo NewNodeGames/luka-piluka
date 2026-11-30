@@ -228,6 +228,37 @@ const ARTIFACT_MAP = [
     type: 'local',
     path: 'app/build/emu/app.wasm',
   },
+  {
+    // (its site's simulator, committed: docs/sim/ is what its Pages publishes)
+    id: 'M-Vsynth2',
+    name: 'M-Vsynth2',
+    type: 'local',
+    path: 'docs/sim/mvsynth2.wasm',
+  },
+  {
+    // (as M-Vsynth2's; renamed JT-80x0, same repository)
+    id: 'M-vance',
+    name: 'JT-80x0 (M-vance)',
+    type: 'local',
+    path: 'docs/sim/mvance.wasm',
+  },
+  // Added 2026-11-30
+  {
+    // (publishes no browser build: builds/Contagion-web.sh makes one when emcc is installed; without it the
+    // build already in dist/ stays)
+    id: 'Contagion',
+    name: 'Contagion',
+    type: 'local',
+    path: 'app/build/emu/app.wasm',
+  },
+  {
+    // (publishes no browser build: builds/fm1-sid/build.sh builds its fm1-dock module on Luka's own host when emcc
+    // is installed; without it the build already in dist/ stays)
+    id: 'fm1-sid',
+    name: 'FM-1 SID',
+    type: 'local',
+    path: 'build/web/fm1sid.wasm',
+  },
 ];
 
 // A WebAssembly custom section (engines skip it): how a build carries what its page inlined

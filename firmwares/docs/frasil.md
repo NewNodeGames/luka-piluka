@@ -6,7 +6,7 @@
 > **Interface Family**: `frasil`  
 > **Source Shim**: `app/web.c / base/web/emu/emu_web.c`  
 > **Build Instructions**: `build.sh / web AudioWorklet`  
-> **Binary Artifact**: `dist/frasil.wasm` (668.3 KB, SHA-256: `3e3f43b7f74bf7a3...`)  
+> **Binary Artifact**: `dist/frasil.wasm` (669.4 KB, SHA-256: `d2b75899a8ad0942...`)  
 
 ## Overview
 

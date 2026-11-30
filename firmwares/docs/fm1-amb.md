@@ -6,7 +6,7 @@
 > **Interface Family**: `x0x`  
 > **Source Shim**: `web/app/amb_api.c`  
 > **Build Instructions**: `web/app/build.sh`  
-> **Binary Artifact**: `dist/fm1-amb.wasm` (115.8 KB, SHA-256: `47d0cd7f1b5faa28...`)  
+> **Binary Artifact**: `dist/fm1-amb.wasm` (115.9 KB, SHA-256: `e3608f19a30e23fa...`)  
 
 ## Overview
 

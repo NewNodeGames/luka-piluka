@@ -15,6 +15,7 @@
 !/firmwares/docs/
 !/firmwares/dist/
 !/firmwares/patches/
+!/firmwares/builds/
 
 # Operating System files
 .DS_Store
