@@ -6,7 +6,7 @@
 > **Interface Family**: `x0x`  
 > **Source Shim**: `web/emu/loom_web.c`  
 > **Build Instructions**: `web/emu/build.sh`  
-> **Binary Artifact**: `dist/fm1-loom.wasm` (1308.5 KB, SHA-256: `7fd4a4e1fc58a1fb...`)  
+> **Binary Artifact**: `dist/fm1-loom.wasm` (1293.0 KB, SHA-256: `0c9891ed6ec9be7a...`)  
 
 ## Overview
 
@@ -21,7 +21,7 @@ Loom generative patch weaver and algorithmic pattern synthesizer for FM-1 with p
 | **Clock Model** | AudioWorklet frame pull; host calls render per audio block (128 frames / 2.9 ms) |
 | **Sample Rate** | 44,100 Hz stereo interleaved or split float32 arrays |
 | **Display Resolution** | 240 x 240 pixels (RGB565 in device byte order) |
-| **Exported Functions** | 63 exported WebAssembly functions |
+| **Exported Functions** | 62 exported WebAssembly functions |
 | **Imported Symbols** | `wasi_snapshot_preview1.clock_time_get`, `wasi_snapshot_preview1.environ_get`, `wasi_snapshot_preview1.environ_sizes_get`, `wasi_snapshot_preview1.fd_close`, `wasi_snapshot_preview1.fd_read`, `wasi_snapshot_preview1.fd_seek`, `wasi_snapshot_preview1.fd_write`, `wasi_snapshot_preview1.proc_exit` |
 
 ## Exported Interface Functions
@@ -40,6 +40,10 @@ Loom generative patch weaver and algorithmic pattern synthesizer for FM-1 with p
 | `loom_x_buf` | `void` | Exported WebAssembly runtime function |
 | `loom_x_buf_max` | `void` | Exported WebAssembly runtime function |
 | `loom_x_chord_peak` | `void` | Exported WebAssembly runtime function |
+| `loom_x_midi` | `void` | Exported WebAssembly runtime function |
+| `loom_x_midi_ev` | `void` | Exported WebAssembly runtime function |
+| `loom_x_midi_slots` | `void` | Exported WebAssembly runtime function |
+| `loom_x_midi_song` | `void` | Exported WebAssembly runtime function |
 | `loom_x_open` | `void` | Exported WebAssembly runtime function |
 | `loom_x_out` | `void` | Exported WebAssembly runtime function |
 | `loom_x_out_clear` | `void` | Exported WebAssembly runtime function |
@@ -60,11 +64,6 @@ Loom generative patch weaver and algorithmic pattern synthesizer for FM-1 with p
 | `web_backup_make` | `void` | Exported WebAssembly runtime function |
 | `web_backup_max` | `void` | Exported WebAssembly runtime function |
 | `web_backup_restore` | `void` | Exported WebAssembly runtime function |
-| `web_state_buf` | `void` | Exported WebAssembly runtime function |
-| `web_state_max` | `void` | Exported WebAssembly runtime function |
-| `web_state_project` | `void` | Exported WebAssembly runtime function |
-| `web_state_set` | `void` | Exported WebAssembly runtime function |
-| `web_state_sig` | `void` | Exported WebAssembly runtime function |
 
 ### Display
 

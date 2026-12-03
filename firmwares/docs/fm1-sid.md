@@ -6,7 +6,7 @@
 > **Interface Family**: `x0x`  
 > **Source Shim**: `its fm1-dock module (dock/fm1sid_module.c) on Luka's host (builds/fm1-sid/fm1sid_web.c), which gives fm1-base's web interface`  
 > **Build Instructions**: `Luka's builds/fm1-sid/build.sh (reSID 0.16 from Ubuntu's sidplay-libs source, m6502.h, fm1-dock's headers): it publishes no browser build`  
-> **Binary Artifact**: `dist/fm1-sid.wasm` (330.7 KB, SHA-256: `30336d49abda7a30...`)  
+> **Binary Artifact**: `dist/fm1-sid.wasm` (330.7 KB, SHA-256: `1745dbbb27d859f5...`)  
 
 ## Overview
 

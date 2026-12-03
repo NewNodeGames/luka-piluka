@@ -1,0 +1,28 @@
+Tono in the browser: its own emulator (web/emu/felucca_web.c) has not kept up with the firmware. The HAL split
+fm1_audio_init into fm1_audio_prepare and fm1_audio_start (audio.c, main.c call them), and the Tono edition (AMBPLUS)
+includes src/amb_native.c, as src/felucca.c does. Both added here; nothing else changes.
+
+diff --git a/web/emu/felucca_web.c b/web/emu/felucca_web.c
+index e5179244..65cdd97b 100644
+--- a/web/emu/felucca_web.c
++++ b/web/emu/felucca_web.c
+@@ -53,6 +53,9 @@ static void fm1_audio_ack_half(void) {}
+ static void fm1_audio_init(int32_t *buf, uint32_t words, void (*isr)(void), uint32_t prio)
+ { (void)buf; (void)words; (void)isr; (void)prio; }
+ static void fm1_audio_stop(void) {}
++/* (Luka: the HAL split fm1_audio_init in two, prepare then start: the same here) */
++static void fm1_audio_prepare(int32_t *buf, uint32_t words, void (*isr)(void), uint32_t prio) { fm1_audio_init(buf, words, isr, prio); }
++static void fm1_audio_start(void) {}
+ void isr_alnk0(void) {}
+ #include "../../firmware/src/audio.c"
+ 
+@@ -238,6 +241,9 @@ static void cdc_task(void) {}
+ #define usb_retry(ms) ((void)(ms))
+ #define usb_detach() ((void)0)
+ #include "../../firmware/src/master.c"
++#if AMBPLUS
++#include "../../firmware/src/amb_native.c"   /* (Luka: as src/felucca.c, for the Tono edition) */
++#endif
+ #include "../../firmware/src/main.c"
+ #undef usb_poll
+ #undef usb_start

@@ -6,7 +6,7 @@
 > **Interface Family**: `sim`  
 > **Source Shim**: `web/sim/sim.c`  
 > **Build Instructions**: `web/sim/build.sh`  
-> **Binary Artifact**: `dist/obervave.wasm` (235.1 KB, SHA-256: `7e34f28453ab719b...`)  
+> **Binary Artifact**: `dist/obervave.wasm` (238.4 KB, SHA-256: `9444d1687fee8a07...`)  
 
 ## Overview
 

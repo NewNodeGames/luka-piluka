@@ -6,7 +6,7 @@
 > **Interface Family**: `wsim`  
 > **Source Shim**: `sim/mv_websim.c (the platform under Emscripten Asyncify)`  
 > **Build Instructions**: `sim/build.sh; published build: docs/sim/mvance.wasm (committed, served by its Pages)`  
-> **Binary Artifact**: `dist/M-vance.wasm` (383.2 KB, SHA-256: `e278fa85bacb5668...`)  
+> **Binary Artifact**: `dist/M-vance.wasm` (383.4 KB, SHA-256: `b75a3fc180260d74...`)  
 
 ## Overview
 

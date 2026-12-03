@@ -275,9 +275,31 @@ Open questions for the owner: the keys' bottom edge versus the stage's at small 
 the spacing, or give the stage a larger minimum); whether 546 px of right column is too wide for
 laptops (the stage gives up the width, 404 px at 1024).
 
+## r10.groove, Tono, Nano Freak, DUELL added; all updated (2026-12-03)
+
+44 repos are followed now; **41 builds play in the app**.
+
+- **Update:** 9 builds changed (ATEK 303, Aisling, FM-1 SID, JIANT, JT-80x0, LOAF BREAKER, Loom, Niagara Drift,
+  OberVave); both patches (h1, tono) still apply.
+- **r10.groove** (r10makesbeats): fm1-base app, `x0x`; its own `build.sh --web` (BuildScript + BuildArgs). Its keys are
+  the step sequencer while SEQ is lit (the default): a held key is silent; steps then PLAY sound.
+- **Tono** (pietrobolcato/tono): Felucca fork; the product is the AMBPLUS edition. Its site plays the release `.fwsc` in a
+  whole-chip emulator; `web/emu/felucca_web.c` (native, `felucca` family) had fallen behind: `patches/tono/` adds
+  `fm1_audio_prepare`/`fm1_audio_start` stand-ins and includes `src/amb_native.c` under AMBPLUS (17 errors before).
+  `builds/tono-web.sh`: `tools/build.py` `generate()` with AMBPLUS=1 (needs fontTools: `pip install fonttools`), then
+  `web/emu/build.sh` with EMU_CFLAGS=-DAMBPLUS=1 (it fails after the wasm copying a withdrawn `sample-bank.js`).
+  Silent until PLAY (its arrangement), then keys add to it.
+- **Nano Freak** (Virusiinstaller): `felucca`; its site's build committed at `docs/emu/felucca.wasm` (its header reads
+  FMini-1, the firmware it grew from). Keys need a few seconds after start.
+- **DUELL** (oscillr): `felucca`; its Pages workflow builds the emulator from source (gen_only.py, `duell/web/emu/build.sh`,
+  emsdk 6.0.13 there) and publishes it only on Pages: `builds/DUELL-web.sh` does the same (its note test passes here).
+  GitHub release pages are 403 from this environment (out of scope); direct release downloads work.
+- Checked: all 41 load on the page, no errors; the four new ones draw, respond and sound (Node: keys / PLAY / steps).
+  Not listened to.
+
 ## All builds updated; Contagion added, FM-1 SID followed (2026-11-30)
 
-40 repos are followed now; **37 builds play in the app**.
+40 repos were followed then; 37 builds played.
 
 - **Update:** 13 builds changed (AMB-1, Arctic Scream, FRASIL, GR!MM, h1, JIANT, JT-80x0, LOAF BREAKER, Loom,
   M-Vsynth2, MONK-1, OG Synth, X0X). OG Synth rewrote its history (2.2.0): the local clone was reset to
