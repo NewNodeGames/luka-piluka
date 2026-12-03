@@ -259,6 +259,12 @@ const ARTIFACT_MAP = [
     type: 'local',
     path: 'build/web/fm1sid.wasm',
   },
+  // Added 2026-12-03 (r10.groove, Tono and DUELL publish no browser build in their repositories: built here when emcc is
+  // installed, by build-firmwares.ps1; without it the build already in dist/ stays)
+  { id: 'r10.groove', name: 'r10.groove', type: 'local', path: 'app/build/emu/app.wasm' },
+  { id: 'tono', name: 'Tono', type: 'local', path: 'build/emu/felucca.wasm' },
+  { id: 'nano-freak-fm1', name: 'Nano Freak', type: 'local', path: 'docs/emu/felucca.wasm' }, // (its site's, committed)
+  { id: 'DUELL', name: 'DUELL', type: 'local', path: 'duell/build/emu/duell.wasm' },
 ];
 
 // A WebAssembly custom section (engines skip it): how a build carries what its page inlined

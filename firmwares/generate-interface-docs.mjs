@@ -544,6 +544,39 @@ const FIRMWARES = [
     buildScript: 'Luka\'s builds/fm1-sid/build.sh (reSID 0.16 from Ubuntu\'s sidplay-libs source, m6502.h, fm1-dock\'s headers): it publishes no browser build',
     compiler: 'Emscripten (emcc, em++)',
   },
+  // Added 2026-12-03
+  {
+    id: 'r10.groove', name: 'r10.groove', repo: 'r10makesbeats/r10.groove', url: 'https://github.com/r10makesbeats/r10.groove',
+    author: 'r10makesbeats', license: 'GPL-3.0', style: 'x0x',
+    description: 'A hip-hop groovebox: drum kits with a model and knobs for every voice, engines for bass and keys, FX, and projects with export.',
+    sourceShim: 'fm1-base/web/emu/emu_web.c (fm1-base, a submodule)',
+    buildScript: 'build.sh --web (fm1-base tools/build.py app --web, Terminus fonts): it publishes no browser build',
+    compiler: 'Emscripten (emcc)',
+  },
+  {
+    id: 'tono', name: 'Tono', repo: 'pietrobolcato/tono', url: 'https://github.com/pietrobolcato/tono',
+    author: 'Pietro Bolcato', license: 'GPL-3.0-only (some assets their own: see its LICENSING.md)', style: 'felucca',
+    description: 'A four-layer ambient instrument: tap in a drum pattern, let the pad and drone evolve in Auto, or catch a bass phrase and edit its notes while the other layers play.',
+    sourceShim: 'web/emu/felucca_web.c (its own, with Luka\'s patches/tono/: the Tono edition, AMBPLUS)',
+    buildScript: 'Luka\'s builds/tono-web.sh (tools/build.py generate() with AMBPLUS=1, then web/emu/build.sh): its site plays the release package in a whole-chip emulator',
+    compiler: 'Emscripten (emcc)',
+  },
+  {
+    id: 'nano-freak-fm1', name: 'Nano Freak', repo: 'Virusiinstaller/nano-freak-fm1', url: 'https://github.com/Virusiinstaller/nano-freak-fm1',
+    author: 'Virus Installer', license: 'GPL-3.0-only', style: 'felucca',
+    description: 'A Freak-style paraphonic synth: digital oscillator engines, a ladder filter, two LFOs, a mod matrix, an arpeggiator and sequencer with Chance and Impress, FX and a stereo widener.',
+    sourceShim: 'its FMini-1 / Felucca web emulator',
+    buildScript: 'published build: docs/emu/felucca.wasm (committed, served by its site)',
+    compiler: 'Emscripten (emcc)',
+  },
+  {
+    id: 'DUELL', name: 'DUELL', repo: 'oscillr/DUELL', url: 'https://github.com/oscillr/DUELL',
+    author: 'OSCILL/R', license: 'GPL-3.0-only', style: 'felucca',
+    description: 'A multimorphing bitimbral synth: two complete parts, three ways to play them together, and a morph that glides between two versions of every sound; ten engines with wavetables, twin filters and effects.',
+    sourceShim: 'duell/web/emu/felucca_web.c (its own)',
+    buildScript: 'Luka\'s builds/DUELL-web.sh (gen_only.py, then duell/web/emu/build.sh), as its Pages workflow builds it',
+    compiler: 'Emscripten (emcc)',
+  },
 ];
 
 // Well-known function descriptors

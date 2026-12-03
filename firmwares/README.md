@@ -1,6 +1,6 @@
 # FM-1 Community Firmwares Automation & Interface Documentation
 
-This directory contains the automated single-click tooling to clone, update, build, and document all 40 community firmwares for the M-VAVE FM-1 pocket synthesizer.
+This directory contains the automated single-click tooling to clone, update, build, and document all 44 community firmwares for the M-VAVE FM-1 pocket synthesizer.
 
 ## Single-Click Execution
 
@@ -17,11 +17,11 @@ You can run the entire workflow in **one click**:
 
 ### What the Script Does Automatically
 
-1. **Clones & Updates**: Loops through all 40 community repositories, clones any missing ones, fetches every branch (some builds come from `gh-pages`), switches to each repository's own default branch and fast-forwards it. Luka's own changes to a firmware (`patches/<id>/*.patch`) are taken off before the update and put back on after it.
+1. **Clones & Updates**: Loops through all 44 community repositories, clones any missing ones, fetches every branch (some builds come from `gh-pages`), switches to each repository's own default branch and fast-forwards it. Luka's own changes to a firmware (`patches/<id>/*.patch`) are taken off before the update and put back on after it.
 2. **Generates / Retrieves Native Web WASM**:
    - Executes repo build instructions if compilation tools (`emcc`, `clang`, `wasi-sdk`, `zig`) are installed on the host.
    - Reliably extracts and verifies the official native web WebAssembly artifact produced by the repo's instructions (from repository paths, build branches, or release artifacts).
-   - Places all 38 output WASM binaries in `firmwares/dist/`.
+   - Places all 42 output WASM binaries in `firmwares/dist/`.
 3. **Generates Full Interface Documentation**:
    - Dynamically reflects exported and imported WebAssembly functions from each binary.
    - Generates individual specification documents in `firmwares/docs/<firmware>.md`.
@@ -30,7 +30,7 @@ You can run the entire workflow in **one click**:
 
 ---
 
-## Repositories Covered (40 Firmwares)
+## Repositories Covered (44 Firmwares)
 
 | Firmware | Repository | Branch | Interface Style |
 | :--- | :--- | :--- | :--- |
@@ -74,6 +74,27 @@ You can run the entire workflow in **one click**:
 | **JT-80x0** (formerly M-vance) | [bk40-home/M-vance](https://github.com/bk40-home/M-vance) | `main` | `wsim` |
 | **Contagion** | [Kayman18/Contagion](https://github.com/Kayman18/Contagion) | `main` | `x0x` (built here, see below) |
 | **FM-1 SID** | [joakimeriksson/fm1-sid](https://github.com/joakimeriksson/fm1-sid) | `main` | `x0x` (built here, see below) |
+| **r10.groove** | [r10makesbeats/r10.groove](https://github.com/r10makesbeats/r10.groove) | `main` | `x0x` (built here: its `build.sh --web`) |
+| **Tono** | [pietrobolcato/tono](https://github.com/pietrobolcato/tono) | `main` | `felucca` (built here, see below) |
+| **Nano Freak** | [Virusiinstaller/nano-freak-fm1](https://github.com/Virusiinstaller/nano-freak-fm1) | `main` | `felucca` |
+| **DUELL** | [oscillr/DUELL](https://github.com/oscillr/DUELL) | `main` | `felucca` (built here, see below) |
+
+### r10.groove, DUELL: built here, as their own scripts do
+
+**r10.groove** is an fm1-base app (fm1-base a submodule): `build-firmwares.ps1` runs its own `build.sh --web` (fm1-base's web
+emulator, with its Terminus font set). **DUELL**'s site builds its emulator from the committed sources in its Pages workflow
+and publishes it only there; [`builds/DUELL-web.sh`](builds/DUELL-web.sh) does the same (`gen_only.py`, then
+`duell/web/emu/build.sh` and its note test). Both need a recent `emcc`, and DUELL Python with Pillow and fontTools.
+
+### Tono: built here, with a patch
+
+Tono's site plays its release package in a whole-chip emulator; its own native browser emulator (`web/emu/felucca_web.c`)
+is no longer built, and had fallen behind the firmware. [`patches/tono/`](patches/tono/) brings it up to date in two
+places: the HAL's `fm1_audio_prepare` / `fm1_audio_start` (it had only `fm1_audio_init`), and the Tono edition's engine,
+`src/amb_native.c`, included as `src/felucca.c` includes it. [`builds/tono-web.sh`](builds/tono-web.sh) runs its
+generators as `ambplus/build.sh` would (`tools/build.py`'s `generate()` with `AMBPLUS=1`, no JieLi toolchain), then
+`web/emu/build.sh` with `-DAMBPLUS=1`. Needs Python with Pillow and fontTools, and a recent `emcc`. Tono plays its
+arrangement when PLAY is pressed.
 
 ### FM-1 SID: built here, on a host of Luka's own
 
@@ -119,9 +140,9 @@ firmwares/
 ├── build-firmwares.ps1           # Main PowerShell automation script
 ├── extract-artifacts.mjs         # Verified WASM artifact extraction & retrieval
 ├── generate-interface-docs.mjs   # WebAssembly reflection & markdown generator
-├── INTERFACES.md                 # Master interface specification and comparison catalog (40 firmwares)
+├── INTERFACES.md                 # Master interface specification and comparison catalog (44 firmwares)
 ├── README.md                     # This documentation
-├── docs/                         # Detailed interface specifications for all 40 firmwares
+├── docs/                         # Detailed interface specifications for all 44 firmwares
 │   ├── Arctic-scream-FM-1.md
 │   ├── CoralFlower.md
 │   ├── Felucca.md
@@ -143,11 +164,11 @@ firmwares/
 │   ├── SATIE-1.md
 │   ├── skiff.md
 │   └── zen-1.md
-├── builds/                       # Luka's own builds for firmwares with no browser build (Contagion, fm1-sid/)
-├── patches/                      # Luka's own changes to a firmware, applied after each update (h1)
+├── builds/                       # Luka's own builds for firmwares with no browser build (Contagion, fm1-sid/, tono, DUELL)
+├── patches/                      # Luka's own changes to a firmware, applied after each update (h1, tono)
 │   └── h1/*.patch
 ├── dist/                         # Web native WASM binaries & machine-readable manifest
-│   ├── *.wasm (38 binaries)
+│   ├── *.wasm (42 binaries)
 │   └── manifest.json
 └── [cloned repositories: 21 firmware source repos]
 ```

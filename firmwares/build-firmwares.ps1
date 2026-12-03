@@ -36,6 +36,10 @@
       - M-vance (bk40-home/M-vance, now named JT-80x0)
       - Contagion (Kayman18/Contagion: built here for the browser, by builds/Contagion-web.sh)
       - fm1-sid (joakimeriksson/fm1-sid: built here for the browser, by builds/fm1-sid/build.sh)
+      - r10.groove (r10makesbeats/r10.groove: built here, its own build.sh --web)
+      - tono (pietrobolcato/tono: built here, builds/tono-web.sh, with Luka's patches from patches/tono/)
+      - nano-freak-fm1 (Virusiinstaller/nano-freak-fm1)
+      - DUELL (oscillr/DUELL: built here, builds/DUELL-web.sh, as its site's workflow does)
 
 .EXAMPLE
     .\build-firmwares.ps1
@@ -112,7 +116,15 @@ $repos = @(
     @{ Id = "Contagion"; Name = "Contagion"; Url = "https://github.com/Kayman18/Contagion.git"; BuildScript = "../builds/Contagion-web.sh" },
     # (publishes no browser build, its page emulates the whole FM-1: its fm1-dock module is built on Luka's own host,
     # builds/fm1-sid/, which needs emcc; it fetches reSID, m6502.h and fm1-dock itself)
-    @{ Id = "fm1-sid"; Name = "FM-1 SID"; Url = "https://github.com/joakimeriksson/fm1-sid.git"; BuildScript = "../builds/fm1-sid/build.sh" }
+    @{ Id = "fm1-sid"; Name = "FM-1 SID"; Url = "https://github.com/joakimeriksson/fm1-sid.git"; BuildScript = "../builds/fm1-sid/build.sh" },
+    # Added 2026-12-03. r10.groove: an fm1-base app, no browser build published (its build.sh --web makes fm1-base's)
+    @{ Id = "r10.groove"; Name = "r10.groove"; Url = "https://github.com/r10makesbeats/r10.groove.git"; BuildScript = "build.sh"; BuildArgs = "--web" },
+    # (its site plays the release package in a whole-chip emulator; its own native emulator is built here, Tono edition)
+    @{ Id = "tono"; Name = "Tono"; Url = "https://github.com/pietrobolcato/tono.git"; BuildScript = "../builds/tono-web.sh" },
+    # (its site's browser build is committed: docs/emu/)
+    @{ Id = "nano-freak-fm1"; Name = "Nano Freak"; Url = "https://github.com/Virusiinstaller/nano-freak-fm1.git"; BuildScript = "" },
+    # (its site builds the emulator from the committed sources in its Pages workflow: the same here)
+    @{ Id = "DUELL"; Name = "DUELL"; Url = "https://github.com/oscillr/DUELL.git"; BuildScript = "../builds/DUELL-web.sh" }
 )
 
 # Luka's own changes to a firmware, kept as patches/<Id>/*.patch: taken off before an update, so the

@@ -6,7 +6,7 @@
 > **Interface Family**: `x0x`  
 > **Source Shim**: `atek303/`  
 > **Build Instructions**: `atek303/build.sh; published build on gh-pages: atek303/play/app.wasm`  
-> **Binary Artifact**: `dist/FM1-Animatek.wasm` (131.7 KB, SHA-256: `33ec3f15dae8f5c6...`)  
+> **Binary Artifact**: `dist/FM1-Animatek.wasm` (194.1 KB, SHA-256: `30b4e1ddff1743fd...`)  
 
 ## Overview
 
@@ -21,7 +21,7 @@ Acid bass-line firmware (atek303) for the FM-1.
 | **Clock Model** | AudioWorklet frame pull; host calls render per audio block (128 frames / 2.9 ms) |
 | **Sample Rate** | 44,100 Hz stereo interleaved or split float32 arrays |
 | **Display Resolution** | 240 x 240 pixels (RGB565 in device byte order) |
-| **Exported Functions** | 35 exported WebAssembly functions |
+| **Exported Functions** | 41 exported WebAssembly functions |
 | **Imported Symbols** | `wasi_snapshot_preview1.clock_time_get`, `wasi_snapshot_preview1.fd_write` |
 
 ## Exported Interface Functions
@@ -113,6 +113,17 @@ Acid bass-line firmware (atek303) for the FM-1.
 | `web_said_buf` | `-> uint8_t*` | Buffer holding generated speech/announcement text or SysEx |
 | `web_said_clear` | `void` | Clear speech announcement buffer after reading |
 | `web_said_len` | `-> uint32_t` | Length of valid data in speech announcement buffer |
+
+### Other
+
+| Function | Signature / Return | Description |
+| :--- | :--- | :--- |
+| `web_sx_in` | `void` | Exported WebAssembly runtime function |
+| `web_sx_in_buf` | `void` | Exported WebAssembly runtime function |
+| `web_sx_in_max` | `void` | Exported WebAssembly runtime function |
+| `web_sx_out_buf` | `void` | Exported WebAssembly runtime function |
+| `web_sx_out_clear` | `void` | Exported WebAssembly runtime function |
+| `web_sx_out_len` | `void` | Exported WebAssembly runtime function |
 
 ### SysEx
 

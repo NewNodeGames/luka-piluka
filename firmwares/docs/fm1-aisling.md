@@ -6,7 +6,7 @@
 > **Interface Family**: `x0x`  
 > **Source Shim**: `web/emu/amb_web.c`  
 > **Build Instructions**: `web/emu/build.sh`  
-> **Binary Artifact**: `dist/fm1-aisling.wasm` (412.6 KB, SHA-256: `1fc4dc1343dcae61...`)  
+> **Binary Artifact**: `dist/fm1-aisling.wasm` (440.2 KB, SHA-256: `e30e12bf5f4e8835...`)  
 
 ## Overview
 
