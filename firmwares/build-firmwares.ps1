@@ -40,6 +40,8 @@
       - tono (pietrobolcato/tono: built here, builds/tono-web.sh, with Luka's patches from patches/tono/)
       - nano-freak-fm1 (Virusiinstaller/nano-freak-fm1)
       - DUELL (oscillr/DUELL: built here, builds/DUELL-web.sh, as its site's workflow does)
+      - LRRY (oscillr/LRRY: its site's emulator, from its newest release's lrry-emulator zip)
+      - clatter-pocket (clickysteve/clatter-pocket: built here, builds/clatter-pocket/build.sh)
 
 .EXAMPLE
     .\build-firmwares.ps1
@@ -124,7 +126,11 @@ $repos = @(
     # (its site's browser build is committed: docs/emu/)
     @{ Id = "nano-freak-fm1"; Name = "Nano Freak"; Url = "https://github.com/Virusiinstaller/nano-freak-fm1.git"; BuildScript = "" },
     # (its site builds the emulator from the committed sources in its Pages workflow: the same here)
-    @{ Id = "DUELL"; Name = "DUELL"; Url = "https://github.com/oscillr/DUELL.git"; BuildScript = "../builds/DUELL-web.sh" }
+    @{ Id = "DUELL"; Name = "DUELL"; Url = "https://github.com/oscillr/DUELL.git"; BuildScript = "../builds/DUELL-web.sh" },
+    # Added 2026-12-05. L/RRY: its site's emulator is the lrry-emulator zip on each release (extract-artifacts.mjs)
+    @{ Id = "LRRY"; Name = "L/RRY"; Url = "https://github.com/oscillr/LRRY.git"; BuildScript = "" },
+    # (its site emulates the whole FM-1: its engine, sequencer and panel are built natively on Luka's own host)
+    @{ Id = "clatter-pocket"; Name = "CLATTER Pocket"; Url = "https://github.com/clickysteve/clatter-pocket.git"; BuildScript = "../builds/clatter-pocket/build.sh" }
 )
 
 # Luka's own changes to a firmware, kept as patches/<Id>/*.patch: taken off before an update, so the

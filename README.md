@@ -31,7 +31,7 @@ No install, no account, nothing to download first. Best in **Chrome or Edge** on
 ## Start jamming in a minute
 
 1. **Open** [kamil-in.github.io/luka](https://kamil-in.github.io/luka/).
-2. Click the **menu button** (three lines, top left) to open the list of firmwares. There are 41.
+2. Click the **menu button** (three lines, top left) to open the list of firmwares. There are 43.
 3. Press **load** next to one. It fills the first free screen and starts.
    Some firmwares **play by themselves** the moment they start (the ambient and generative ones); Luka loads those
    **stopped** so they do not surprise you. Press **play** on their screen when you want them.
@@ -92,14 +92,14 @@ first one, the firmware's volume) isn't at zero.
 
 ## What to play
 
-Forty-one firmwares from the FM-1 community, each with its own character. A few ideas to start (each description is a
+Forty-three firmwares from the FM-1 community, each with its own character. A few ideas to start (each description is a
 summary of what that project says about itself; follow the link in [Credits](#credits) for the real thing):
 
 | If you want... | Try |
 |---|---|
 | **Ambient beds and drones** | Tono (a four-layer ambient instrument: press PLAY), AMB-1, Niagara Drift, FRASIL (frozen drones with shimmer reverb), Aisling (dream-harp soundscapes), SATIE-1 (Satie-inspired generative piano), GR!MM, Arctic Scream, Demake (an ambient lofi machine on pedal recordings) |
-| **Beats and bass** | r10.groove (a hip-hop groovebox), X0X (a 303 bass synth with 808 and 909 drum machines), FMini-1 (a 4-track groovebox), Melodee (909 drums, a sequencer), ATEK 303, LOAF BREAKER (hardcore kicks and chopped breaks), PERF-1 (a groovebox that plays itself while you steer it), JAMTRACK (a backing band that follows your chords) |
-| **A lead to play over it** | MONK-1 (a velocity-sensitive monophonic synth that talks), FiMba-1 (an electric kalimba), ZEN-1 (koto, shakuhachi, erhu, with microtones), S1Vave and OberVave (analogue-modelling synths), OG Synth, JIANT, Golana, M-PYRE (a rock and metal riffbox with guitar samples), Chimera Vocal (a singing human voice), h1 (sixteen instruments, each an animated picture you play), M-Vsynth2 (Synth1's sound, through its open-source recreation Synth2), JT-80x0 (M-vance: a JP-8000-style virtual analog with Super Saw), Contagion (a wavetable synth with 1,525 presets), Nano Freak (a Freak-style paraphonic synth), DUELL (two synths in one, with a morph between two versions of every sound) |
+| **Beats and bass** | r10.groove (a hip-hop groovebox), CLATTER Pocket (a generative drum machine on the LXR sound engine), X0X (a 303 bass synth with 808 and 909 drum machines), FMini-1 (a 4-track groovebox), Melodee (909 drums, a sequencer), ATEK 303, LOAF BREAKER (hardcore kicks and chopped breaks), PERF-1 (a groovebox that plays itself while you steer it), JAMTRACK (a backing band that follows your chords) |
+| **A lead to play over it** | MONK-1 (a velocity-sensitive monophonic synth that talks), FiMba-1 (an electric kalimba), ZEN-1 (koto, shakuhachi, erhu, with microtones), S1Vave and OberVave (analogue-modelling synths), OG Synth, JIANT, Golana, M-PYRE (a rock and metal riffbox with guitar samples), Chimera Vocal (a singing human voice), h1 (sixteen instruments, each an animated picture you play), M-Vsynth2 (Synth1's sound, through its open-source recreation Synth2), JT-80x0 (M-vance: a JP-8000-style virtual analog with Super Saw), Contagion (a wavetable synth with 1,525 presets), Nano Freak (a Freak-style paraphonic synth), DUELL (two synths in one, with a morph between two versions of every sound), L/RRY (a stereo-field morphing synth: best with headphones) |
 | **Something to wander through** | FM-1 SID (Commodore 64 music: SID tunes and a GoatTracker editor), Nachtfahrt (a Berlin-school night drive), Loom (a generative pattern weaver), Mutable Dreams (over 50 oscillator models), CoralFlower (a live arpeggiator), Skiff (a modular patch environment), Blop (one-finger chords and an aquarium), viscera (a four-track tape looper) |
 
 <details>
@@ -173,11 +173,13 @@ Luka is only a player. **Everything you hear was made by other people**, and thi
 <summary><b>The firmwares</b></summary>
 
 Each firmware is the work of its author, published as open source for the **M-VAVE FM-1**. Luka plays the **browser
-build each author published**, unmodified, under that author's own licence. Six are built by Luka from their source
+build each author published**, unmodified, under that author's own licence. Seven are built by Luka from their source
 instead, because their authors publish no browser build in their repositories: **h1** (with one variable renamed so that it
 compiles for the browser, [`firmwares/patches/h1/`](firmwares/patches/h1/)), **Contagion**, **r10.groove** and **DUELL** (as
 their own build scripts make it), **FM-1 SID** (its fm1-dock module on a small host of Luka's own) and **Tono** (its own browser
-emulator, brought up to date with the firmware, [`firmwares/patches/tono/`](firmwares/patches/tono/)); see
+emulator, brought up to date with the firmware, [`firmwares/patches/tono/`](firmwares/patches/tono/)) and **CLATTER Pocket**
+(its engine, sequencer and panel on a small host of Luka's own; a modified build of the Erica Synths LXR-02 firmware's
+sound engine, as CLATTER Pocket itself is, and not an Erica Synths or M-VAVE product); see
 [`firmwares/builds/`](firmwares/builds/). Please visit their projects, star them, read their
 manuals, and support them.
 
@@ -188,6 +190,7 @@ manuals, and support them.
 | Arctic Scream | PolarPatch | GPL-3.0 | [PolarPatch/Arctic-scream-FM-1](https://github.com/PolarPatch/Arctic-scream-FM-1) |
 | ATEK 303 | animatek | GPL-3.0 | [animatek/FM1-Animatek](https://github.com/animatek/FM1-Animatek) |
 | Blop | Obsimo | GPL-3.0 | [OSR-Experiment/OSR-1](https://github.com/OSR-Experiment/OSR-1) |
+| CLATTER Pocket | The CLATTER contributors (synthesis: the Erica Synths LXR-02 firmware, modified) | GPL-3.0-only with the LXR firmware's additional terms | [clickysteve/clatter-pocket](https://github.com/clickysteve/clatter-pocket) |
 | Chimera Vocal | Shan-Sherif (a port of Jameson Hodge's CHIMERA) | MIT / MPL-2.0 / GPL-3.0 (per file) | [shan-sherif/fm-1-chimera-vocal](https://github.com/shan-sherif/fm-1-chimera-vocal) |
 | CoralFlower | FicusFicusov | GPL-3.0 | [FicusFicusov/CoralFlower](https://github.com/FicusFicusov/CoralFlower) |
 | DUELL | OSCILL/R | GPL-3.0-only | [oscillr/DUELL](https://github.com/oscillr/DUELL) |
@@ -203,6 +206,7 @@ manuals, and support them.
 | JT-80x0 (formerly M-vance) | Kris (bk40-home) | GPL-3.0-only | [bk40-home/M-vance](https://github.com/bk40-home/M-vance) |
 | JAMTRACK | PhilipsKnobs | MIT | [Philip-Bos/jamtrack-fm1](https://github.com/Philip-Bos/jamtrack-fm1) |
 | JIANT | juanjiant-bit | GPL-3.0 | [juanjiant-bit/JIANT](https://github.com/juanjiant-bit/JIANT) |
+| L/RRY | OSCILL/R | GPL-3.0-only | [oscillr/LRRY](https://github.com/oscillr/LRRY) |
 | LOAF BREAKER | FLEXOR | MPL-2.0 | [FLEXOR-R/loaf-breaker](https://github.com/FLEXOR-R/loaf-breaker) |
 | Loom | Charles Vestal | GPL-3.0 | [charlesvestal/fm1-loom](https://github.com/charlesvestal/fm1-loom) |
 | M-Vsynth2 | Kris (bk40-home), from François Chabloz's Synth2 | GPL-3.0-only (Synth2's parts: MIT) | [bk40-home/M-Vsynth2](https://github.com/bk40-home/M-Vsynth2) |

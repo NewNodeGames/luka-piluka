@@ -1,6 +1,6 @@
 # FM-1 Community Firmwares Automation & Interface Documentation
 
-This directory contains the automated single-click tooling to clone, update, build, and document all 44 community firmwares for the M-VAVE FM-1 pocket synthesizer.
+This directory contains the automated single-click tooling to clone, update, build, and document all 46 community firmwares for the M-VAVE FM-1 pocket synthesizer.
 
 ## Single-Click Execution
 
@@ -17,11 +17,11 @@ You can run the entire workflow in **one click**:
 
 ### What the Script Does Automatically
 
-1. **Clones & Updates**: Loops through all 44 community repositories, clones any missing ones, fetches every branch (some builds come from `gh-pages`), switches to each repository's own default branch and fast-forwards it. Luka's own changes to a firmware (`patches/<id>/*.patch`) are taken off before the update and put back on after it.
+1. **Clones & Updates**: Loops through all 46 community repositories, clones any missing ones, fetches every branch (some builds come from `gh-pages`), switches to each repository's own default branch and fast-forwards it. Luka's own changes to a firmware (`patches/<id>/*.patch`) are taken off before the update and put back on after it.
 2. **Generates / Retrieves Native Web WASM**:
    - Executes repo build instructions if compilation tools (`emcc`, `clang`, `wasi-sdk`, `zig`) are installed on the host.
    - Reliably extracts and verifies the official native web WebAssembly artifact produced by the repo's instructions (from repository paths, build branches, or release artifacts).
-   - Places all 42 output WASM binaries in `firmwares/dist/`.
+   - Places all 44 output WASM binaries in `firmwares/dist/`.
 3. **Generates Full Interface Documentation**:
    - Dynamically reflects exported and imported WebAssembly functions from each binary.
    - Generates individual specification documents in `firmwares/docs/<firmware>.md`.
@@ -30,7 +30,7 @@ You can run the entire workflow in **one click**:
 
 ---
 
-## Repositories Covered (44 Firmwares)
+## Repositories Covered (46 Firmwares)
 
 | Firmware | Repository | Branch | Interface Style |
 | :--- | :--- | :--- | :--- |
@@ -78,6 +78,24 @@ You can run the entire workflow in **one click**:
 | **Tono** | [pietrobolcato/tono](https://github.com/pietrobolcato/tono) | `main` | `felucca` (built here, see below) |
 | **Nano Freak** | [Virusiinstaller/nano-freak-fm1](https://github.com/Virusiinstaller/nano-freak-fm1) | `main` | `felucca` |
 | **DUELL** | [oscillr/DUELL](https://github.com/oscillr/DUELL) | `main` | `felucca` (built here, see below) |
+| **L/RRY** | [oscillr/LRRY](https://github.com/oscillr/LRRY) | `main` | `felucca` (its release's emulator zip) |
+| **CLATTER Pocket** | [clickysteve/clatter-pocket](https://github.com/clickysteve/clatter-pocket) | `main` | `x0x` (built here, see below) |
+
+### L/RRY: its release's emulator
+
+L/RRY's site does not build its emulator: its Pages workflow unpacks `lrry-emulator-<version>.zip` from the newest release.
+`extract-artifacts.mjs` does the same (type `release-zip`: the newest tag of the local clone, the zip read in Node, no unzip
+tool). Its source build does not run at 0.3.1 (`tools/owner_sounds.py` names a sound its list no longer has).
+
+### CLATTER Pocket: built here, on a host of Luka's own
+
+CLATTER Pocket's site emulates the whole FM-1 running the device image; there is no native browser build. Its layers are
+platform-free (the LXR-02 synthesis, `engine/`, `seq/`, `ui/`), and its FM-1 application is one file
+(`firmware/fm1/replace/clatter_pocket_app.c`). [`builds/clatter-pocket/clatter_web.c`](builds/clatter-pocket/clatter_web.c)
+drives them as that file does (the control poll, paint, LEDs, MIDI, the audio hook) and gives fm1-base's web interface, so
+it plays as `x0x`; its four store sectors are a RAM flash kept as one saved object. [`builds/clatter-pocket/build.sh`](builds/clatter-pocket/build.sh)
+compiles the FM-1 build's engine (the Makefile's packed variant, no FX bus) with `emcc`. The LXR firmware's additional
+terms apply: it is a modified version of that firmware's sound engine, and not an Erica Synths or M-VAVE product.
 
 ### r10.groove, DUELL: built here, as their own scripts do
 
@@ -140,9 +158,9 @@ firmwares/
 ├── build-firmwares.ps1           # Main PowerShell automation script
 ├── extract-artifacts.mjs         # Verified WASM artifact extraction & retrieval
 ├── generate-interface-docs.mjs   # WebAssembly reflection & markdown generator
-├── INTERFACES.md                 # Master interface specification and comparison catalog (44 firmwares)
+├── INTERFACES.md                 # Master interface specification and comparison catalog (46 firmwares)
 ├── README.md                     # This documentation
-├── docs/                         # Detailed interface specifications for all 44 firmwares
+├── docs/                         # Detailed interface specifications for all 46 firmwares
 │   ├── Arctic-scream-FM-1.md
 │   ├── CoralFlower.md
 │   ├── Felucca.md
@@ -164,11 +182,11 @@ firmwares/
 │   ├── SATIE-1.md
 │   ├── skiff.md
 │   └── zen-1.md
-├── builds/                       # Luka's own builds for firmwares with no browser build (Contagion, fm1-sid/, tono, DUELL)
+├── builds/                       # Luka's own builds for firmwares with no browser build (Contagion, fm1-sid/, tono, DUELL, clatter-pocket/)
 ├── patches/                      # Luka's own changes to a firmware, applied after each update (h1, tono)
 │   └── h1/*.patch
 ├── dist/                         # Web native WASM binaries & machine-readable manifest
-│   ├── *.wasm (42 binaries)
+│   ├── *.wasm (44 binaries)
 │   └── manifest.json
 └── [cloned repositories: 21 firmware source repos]
 ```

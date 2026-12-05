@@ -6,7 +6,7 @@
 > **Interface Family**: `coralflower`  
 > **Source Shim**: `tools/emu/web/emu_web.c`  
 > **Build Instructions**: `tools/emu/web/build_web.sh`  
-> **Binary Artifact**: `dist/CoralFlower.wasm` (609.9 KB, SHA-256: `e9256f6df64af701...`)  
+> **Binary Artifact**: `dist/CoralFlower.wasm` (660.6 KB, SHA-256: `ddb245f66a1f1308...`)  
 
 ## Overview
 
@@ -21,7 +21,7 @@ Synthesizer firmware for FM-1 with advanced live arpeggiator, MIDI clock pause, 
 | **Clock Model** | AudioWorklet frame pull; host calls render per audio block (128 frames / 2.9 ms) |
 | **Sample Rate** | 44,100 Hz stereo interleaved or split float32 arrays |
 | **Display Resolution** | 240 x 240 pixels (RGB565 in device byte order) |
-| **Exported Functions** | 36 exported WebAssembly functions |
+| **Exported Functions** | 37 exported WebAssembly functions |
 | **Imported Symbols** | `wasi_snapshot_preview1.clock_time_get`, `wasi_snapshot_preview1.environ_get`, `wasi_snapshot_preview1.environ_sizes_get`, `wasi_snapshot_preview1.fd_close`, `wasi_snapshot_preview1.fd_seek`, `wasi_snapshot_preview1.fd_write`, `wasi_snapshot_preview1.proc_exit` |
 
 ## Exported Interface Functions
@@ -56,6 +56,7 @@ Synthesizer firmware for FM-1 with advanced live arpeggiator, MIDI clock pause, 
 | `web_enc_dir` | `void` | Exported WebAssembly runtime function |
 | `web_enc_id` | `void` | Exported WebAssembly runtime function |
 | `web_keymap` | `void` | Exported WebAssembly runtime function |
+| `web_restore` | `void` | Exported WebAssembly runtime function |
 
 ### Input
 

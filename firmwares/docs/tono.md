@@ -6,7 +6,7 @@
 > **Interface Family**: `felucca`  
 > **Source Shim**: `web/emu/felucca_web.c (its own, with Luka's patches/tono/: the Tono edition, AMBPLUS)`  
 > **Build Instructions**: `Luka's builds/tono-web.sh (tools/build.py generate() with AMBPLUS=1, then web/emu/build.sh): its site plays the release package in a whole-chip emulator`  
-> **Binary Artifact**: `dist/tono.wasm` (937.2 KB, SHA-256: `7221c9e195c9d2e5...`)  
+> **Binary Artifact**: `dist/tono.wasm` (965.1 KB, SHA-256: `9dd0e23955e0e99f...`)  
 
 ## Overview
 

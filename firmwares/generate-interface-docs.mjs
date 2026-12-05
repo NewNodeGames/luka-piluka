@@ -577,6 +577,23 @@ const FIRMWARES = [
     buildScript: 'Luka\'s builds/DUELL-web.sh (gen_only.py, then duell/web/emu/build.sh), as its Pages workflow builds it',
     compiler: 'Emscripten (emcc)',
   },
+  // Added 2026-12-05
+  {
+    id: 'LRRY', name: 'L/RRY', repo: 'oscillr/LRRY', url: 'https://github.com/oscillr/LRRY',
+    author: 'OSCILL/R', license: 'GPL-3.0-only', style: 'felucca',
+    description: 'A stereo-field morphing synth: five sources, two filters and two stereo dirt stages, each with its own pan, in 9 filter routings; true stereo chorus, delay and reverb; a morph between two versions of every patch; a 12-slot mod matrix.',
+    sourceShim: 'lrry/web/emu/lrry_web.c (its own)',
+    buildScript: 'published build: lrry-emulator-<version>.zip on its newest release (its site\'s emulator)',
+    compiler: 'Emscripten (emcc)',
+  },
+  {
+    id: 'clatter-pocket', name: 'CLATTER Pocket', repo: 'clickysteve/clatter-pocket', url: 'https://github.com/clickysteve/clatter-pocket',
+    author: 'The CLATTER contributors (allmyfriendsaresynths); its synthesis the Erica Synths LXR-02 firmware\'s, modified', license: 'GPL-3.0-only, with the LXR firmware\'s additional terms (trademarks; modified versions marked)', style: 'x0x',
+    description: 'A generative drum machine on the LXR sound engine: seven voices, kits grown from a seed in 16 characters, a 64-step sequencer with conditions and per-step pitch, patterns generated and mutated in 11 styles, MIDI notes and clock in. Not an Erica Synths or M-VAVE product.',
+    sourceShim: 'its engine, sequencer and panel (engine/, seq/, ui/) on Luka\'s host (builds/clatter-pocket/clatter_web.c), as its firmware/fm1/replace/clatter_pocket_app.c drives them',
+    buildScript: 'Luka\'s builds/clatter-pocket/build.sh (the Makefile\'s packed engine, no FX bus): its site emulates the whole FM-1',
+    compiler: 'Emscripten (emcc)',
+  },
 ];
 
 // Well-known function descriptors

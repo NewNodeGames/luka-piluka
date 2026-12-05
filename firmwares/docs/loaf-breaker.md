@@ -6,7 +6,7 @@
 > **Interface Family**: `x0x`  
 > **Source Shim**: `base/ (fm1-base web shim)`  
 > **Build Instructions**: `build.sh; published build: https://flexor-r.github.io/loaf-breaker/emu/app.wasm (made by its Pages workflow)`  
-> **Binary Artifact**: `dist/loaf-breaker.wasm` (957.2 KB, SHA-256: `5c2a2c4536d3fe2d...`)  
+> **Binary Artifact**: `dist/loaf-breaker.wasm` (979.4 KB, SHA-256: `515b3fbfcf75999d...`)  
 
 ## Overview
 
