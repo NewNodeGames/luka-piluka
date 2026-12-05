@@ -6,7 +6,7 @@
 > **Interface Family**: `felucca`  
 > **Source Shim**: `duell/web/emu/felucca_web.c (its own)`  
 > **Build Instructions**: `Luka's builds/DUELL-web.sh (gen_only.py, then duell/web/emu/build.sh), as its Pages workflow builds it`  
-> **Binary Artifact**: `dist/DUELL.wasm` (920.7 KB, SHA-256: `75c43d4f6dd637e8...`)  
+> **Binary Artifact**: `dist/DUELL.wasm` (920.7 KB, SHA-256: `dfc8d4442d1d3695...`)  
 
 ## Overview
 

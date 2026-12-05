@@ -6,7 +6,7 @@
 > **Interface Family**: `felucca`  
 > **Source Shim**: `web/emu/felucca_web.c`  
 > **Build Instructions**: `web/emu/build.sh; published build: https://juanjiant-bit.github.io/JIANT/emu/felucca.wasm`  
-> **Binary Artifact**: `dist/JIANT.wasm` (1233.4 KB, SHA-256: `cfcf6fb1c2203d68...`)  
+> **Binary Artifact**: `dist/JIANT.wasm` (1234.0 KB, SHA-256: `445e4538c940b2f3...`)  
 
 ## Overview
 

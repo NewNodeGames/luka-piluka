@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { inflateRawSync } from 'node:zlib';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, 'dist');
@@ -265,6 +266,15 @@ const ARTIFACT_MAP = [
   { id: 'tono', name: 'Tono', type: 'local', path: 'build/emu/felucca.wasm' },
   { id: 'nano-freak-fm1', name: 'Nano Freak', type: 'local', path: 'docs/emu/felucca.wasm' }, // (its site's, committed)
   { id: 'DUELL', name: 'DUELL', type: 'local', path: 'duell/build/emu/duell.wasm' },
+  // Added 2026-12-05
+  {
+    // (its site's emulator: lrry-emulator-<version>.zip on each release, which its Pages workflow unpacks; the source
+    // build does not run at 0.3.1: tools/owner_sounds.py names a sound its list no longer has)
+    id: 'LRRY', name: 'L/RRY', type: 'release-zip', repo: 'oscillr/LRRY',
+    asset: (tag) => `lrry-emulator-${tag.replace(/^v/, '')}.zip`, member: 'lrry.wasm',
+  },
+  // (publishes no native browser build, its site emulates the FM-1: built here by builds/clatter-pocket/build.sh)
+  { id: 'clatter-pocket', name: 'CLATTER Pocket', type: 'local', path: 'build/web/clatter.wasm' },
 ];
 
 // A WebAssembly custom section (engines skip it): how a build carries what its page inlined
@@ -284,6 +294,27 @@ function withSection(wasm, name, payload) {
 function inlined(html, name) {
   const m = html.match(new RegExp(`const ${name}\\s*=\\s*"([A-Za-z0-9+/=]*)"`));
   return m ? Buffer.from(m[1], 'base64') : null;
+}
+
+// One file out of a zip (its central directory; stored or deflated): Node only, so Windows needs no unzip tool.
+function fromZip(zip, name) {
+  let eocd = zip.length - 22;
+  while (eocd >= 0 && zip.readUInt32LE(eocd) !== 0x06054b50) eocd--;
+  if (eocd < 0) throw new Error('not a zip');
+  let at = zip.readUInt32LE(eocd + 16);
+  for (let n = zip.readUInt16LE(eocd + 10); n > 0; n--) {
+    const method = zip.readUInt16LE(at + 10), size = zip.readUInt32LE(at + 20), nameLen = zip.readUInt16LE(at + 28);
+    const extra = zip.readUInt16LE(at + 30), comment = zip.readUInt16LE(at + 32), local = zip.readUInt32LE(at + 42);
+    const entry = zip.toString('utf8', at + 46, at + 46 + nameLen);
+    if (entry === name || entry.endsWith('/' + name)) {
+      const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28), data = zip.subarray(start, start + size);
+      if (method === 0) return Buffer.from(data);
+      if (method === 8) return inflateRawSync(data);
+      throw new Error(`zip method ${method}`);
+    }
+    at += 46 + nameLen + extra + comment;
+  }
+  throw new Error(`${name} not in the zip`);
 }
 
 async function extractOne(item) {
@@ -365,6 +396,23 @@ async function extractOne(item) {
       }
     } catch (e) {
       console.warn(`  [WARN] Web fetch failed for ${item.id}: ${e.message}`);
+    }
+  }
+
+  // A file in a zip attached to the newest release (the newest tag of the local clone, by version)
+  if (item.type === 'release-zip') {
+    try {
+      const tag = execFileSync('git', ['-C', repoDir, 'tag', '--sort=-v:refname']).toString().split('\n')[0].trim();
+      if (!tag) throw new Error('no tag');
+      const url = `https://github.com/${item.repo}/releases/download/${tag}/${item.asset(tag)}`;
+      const res = await fetch(url, { redirect: 'follow' });
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      const buf = fromZip(Buffer.from(await res.arrayBuffer()), item.member);
+      if (buf.subarray(0, 4).toString('latin1') !== '\0asm') throw new Error('not WebAssembly');
+      writeFileSync(outPath, buf);
+      return true;
+    } catch (e) {
+      console.warn(`  [WARN] Release zip failed for ${item.id}: ${e.message}`);
     }
   }
 

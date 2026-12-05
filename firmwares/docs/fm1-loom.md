@@ -6,7 +6,7 @@
 > **Interface Family**: `x0x`  
 > **Source Shim**: `web/emu/loom_web.c`  
 > **Build Instructions**: `web/emu/build.sh`  
-> **Binary Artifact**: `dist/fm1-loom.wasm` (1293.0 KB, SHA-256: `0c9891ed6ec9be7a...`)  
+> **Binary Artifact**: `dist/fm1-loom.wasm` (1317.3 KB, SHA-256: `4c7657ed6e243ddb...`)  
 
 ## Overview
 

@@ -275,6 +275,24 @@ Open questions for the owner: the keys' bottom edge versus the stage's at small 
 the spacing, or give the stage a larger minimum); whether 546 px of right column is too wide for
 laptops (the stage gives up the width, 404 px at 1024).
 
+## L/RRY and CLATTER Pocket added; all updated (2026-12-05)
+
+46 repos are followed now; **43 builds play in the app**.
+
+- **Update:** 9 builds changed (CoralFlower, DUELL, JIANT, JT-80x0, Loom, LOAF BREAKER, OberVave, r10.groove 0.3.10, Tono).
+- **L/RRY** (oscillr, DUELL's author): `felucca`. Its site takes `lrry-emulator-<v>.zip` from the newest release; new
+  extractor type `release-zip` (newest tag by version from the clone, zip read with node:zlib: no unzip on Windows).
+  Its source build fails at 0.3.1 (gen_lrry_sounds: owner_sounds.py's POLICE LINE idx 18 is gone from the 128).
+  ~7 % of a core with 8 notes.
+- **CLATTER Pocket** (clickysteve): its site runs fm1-emu (JIT) on the device image. Native build here:
+  `builds/clatter-pocket/clatter_web.c` drives `engine/ seq/ ui/` as `firmware/fm1/replace/clatter_pocket_app.c` does
+  (pocket_panel_apply with keys/buttons/encoder deltas every 5 ms, draw_band into the screen, leds, pocket_midi_*),
+  x0x exports; flash = the store's 4 sectors at 0xE5000 in RAM (one web_store object), the rest reads blank.
+  `build.sh`: the Makefile's PACKED_SRC with DSP_CFLAGS, `-Dsection=annotate`, LIBM_RENAMES for libm.c. Keys hit
+  voices, PLAY runs the pattern; its MIDI notes are not middle C on channel 1, so Luka plays a controller's notes on
+  its keys. The LXR firmware's additional terms (trademarks; modified versions marked): said in the credits.
+- Checked: all 43 load on the page, no errors; both new ones draw, light, sound (Node). Not listened to.
+
 ## r10.groove, Tono, Nano Freak, DUELL added; all updated (2026-12-03)
 
 44 repos are followed now; **41 builds play in the app**.
