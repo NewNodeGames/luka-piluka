@@ -118,6 +118,17 @@ summary of what that project says about itself; follow the link in [Credits](#cr
 
 ---
 
+## Synchronizing firmware slots
+
+In the web app, set each compatible firmware to **external MIDI clock**, set the
+BPM in the top slot rack, and select **Start sync**. The loaded slots receive
+MIDI Start, 24 clock pulses per quarter note, and MIDI Stop from the same Web
+Audio timeline. A loaded or resumed slot joins on the next shared beat; stop and
+restart sync with all slots loaded if you want their patterns to start together.
+Stop sync before changing the BPM. Firmware without external MIDI clock support
+continues to use its own timing. This is independent of the emulator CPU clock
+and does not send MIDI to external devices.
+
 ## Using a MIDI keyboard or controller
 
 Luka works with any MIDI controller: it **learns** yours instead of expecting a particular make.
