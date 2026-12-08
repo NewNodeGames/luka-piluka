@@ -11,399 +11,131 @@ jobs:
       - name: Create review branch
         run: |
           git switch -c luka-slot-sync-${{ github.run_id }}-${{ github.run_attempt }}
-          cat > "$RUNNER_TEMP/luka.patch" <<'LUKA_PATCH'
-          diff --git a/README.md b/README.md
-          index b7bbefc..f5af8da 100644
-          --- a/README.md
-          +++ b/README.md
-          @@ -118,6 +118,17 @@ summary of what that project says about itself; follow the link in [Credits](#cr
-           
-           ---
-           
-          +## Synchronizing firmware slots
-          +
-          +In the web app, set each compatible firmware to **external MIDI clock**, set the
-          +BPM in the top slot rack, and select **Start sync**. The loaded slots receive
-          +MIDI Start, 24 clock pulses per quarter note, and MIDI Stop from the same Web
-          +Audio timeline. A loaded or resumed slot joins on the next shared beat; stop and
-          +restart sync with all slots loaded if you want their patterns to start together.
-          +Stop sync before changing the BPM. Firmware without external MIDI clock support
-          +continues to use its own timing. This is independent of the emulator CPU clock
-          +and does not send MIDI to external devices.
-          +
-           ## Using a MIDI keyboard or controller
-           
-           Luka works with any MIDI controller: it **learns** yours instead of expecting a particular make.
-          diff --git a/tests/clock/slot-clock.test.mjs b/tests/clock/slot-clock.test.mjs
-          new file mode 100644
-          index 0000000..8f22264
-          --- /dev/null
-          +++ b/tests/clock/slot-clock.test.mjs
-          @@ -0,0 +1,31 @@
-          +import { test } from 'node:test';
-          +import assert from 'node:assert/strict';
-          +import { SlotClock } from '../../ui/web/slot-clock.js';
-          +
-          +test('slots share the same render blocks and deliver 24 pulses per beat', () => {
-          +  const run = () => {
-          +    const clock = new SlotClock(), events = [];
-          +    clock.update({ frame: 70, period: 1000 });
-          +    for (let f = 0; f < 24000; f += 128) clock.render(f, Math.min(128, 24070 - f), true, (s) => events.push([f, s]));
-          +    return events;
-          +  };
-          +  const events = run();
-          +  assert.deepEqual(events, run());
-          +  assert.deepEqual(events.slice(0, 2), [[0, 0xfa], [0, 0xf8]]);
-          +  assert.equal(events.filter(([, s]) => s === 0xf8).length, 24);
-          +});
-          +
-          +test('late and resumed slots join at the next beat; stop silences the clock', () => {
-          +  const clock = new SlotClock(), events = [], emit = (s) => events.push(s);
-          +  clock.update({ frame: 0, period: 1000 });
-          +  clock.render(4096, 128, true, emit);
-          +  assert.deepEqual(events, []);
-          +  clock.render(23936, 128, true, emit);
-          +  clock.pause(emit);
-          +  clock.render(25000, 128, false, emit);
-          +  clock.render(48000, 128, true, emit);
-          +  clock.update({ frame: 48500, period: 0 });
-          +  clock.render(48400, 128, true, emit);
-          +  clock.render(49000, 128, true, emit);
-          +  assert.deepEqual(events, [0xfa, 0xf8, 0xfc, 0xfa, 0xf8, 0xfc]);
-          +});
-          diff --git a/ui/app.js b/ui/app.js
-          index 7d2cbf5..00596dd 100644
-          --- a/ui/app.js
-          +++ b/ui/app.js
-          @@ -73,6 +73,10 @@ function makeSlots(count, withMixer = false) {
-                 el("div", { className: "bar" }, el("span", { className: "num", textContent: String(n + 1) }), s.name),
-                 el("div", { className: "ctl" }, s.mute, s.stop));
-               s.el.addEventListener("pointerdown", () => select(n));
-          +    s.el.tabIndex = 0;
-          +    s.el.addEventListener("keydown", (e) => {
-          +      if (e.target === s.el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(n); }
-          +    });
-               return s;
-             });
-             // the mix, after the screens: its preview is the mixer drawn small
-          @@ -82,6 +86,10 @@ function makeSlots(count, withMixer = false) {
-                 el("div", { className: "glass" }, canvas),
-                 el("div", { className: "bar" }, el("span", { className: "num", textContent: String(count + 1) }), el("span", { className: "name", textContent: "mix" }))) };
-               mixBox.el.addEventListener("pointerdown", () => setMixing(true));
-          +    mixBox.el.tabIndex = 0;
-          +    mixBox.el.addEventListener("keydown", (e) => {
-          +      if (e.target === mixBox.el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setMixing(true); }
-          +    });
-             }
-             $("slots").replaceChildren(...slots.map((s) => s.el), ...(mixBox ? [mixBox.el] : []));
-             $("slots").style.setProperty("--boxes", String(count + (mixBox ? 1 : 0)));
-          @@ -99,7 +107,9 @@ function drawSlot(s) {
-             s.el.classList.toggle("selected", s.n === selected && !mixing);
-             s.el.classList.toggle("played", s.n === selected && mixing); // (the one the keys play while the mix is chosen)
-             s.name.textContent = s.firmware ? s.firmware.repo : s.waiting ? s.waiting : s.loading ? "loading…" : "empty";
-          -  s.name.hidden = !busy;
-          +  s.name.title = s.name.textContent;
-          +  s.el.setAttribute("aria-label", `Slot ${s.n + 1}: ${s.name.textContent}`);
-          +  s.el.setAttribute("aria-current", String(s.n === selected && !mixing));
-             // (a firmware from last time, waiting for the click that lets the page make sound: see `restore`)
-             s.choose.hidden = busy && !s.waiting;
-             s.el.classList.toggle("waiting", !!s.waiting);
-          @@ -108,7 +118,7 @@ function drawSlot(s) {
-             s.mute.hidden = !s.firmware;
-             s.mute.textContent = s.muted ? "unmute" : "mute";
-             s.stop.hidden = !s.firmware;
-          -  s.stop.textContent = s.paused ? "play" : "stop";
-          +  s.stop.textContent = s.paused ? "resume" : "pause";
-             if (s.n === selected) drawStage();
-           }
-           
-          @@ -598,6 +608,19 @@ if (transport) {
-               send = connected.send;
-               globalThis.fma = connected; // for a look from the console
-               makeSlots(connected.slots || 1, !!connected.mixer); // (a transport that plays one firmware has one screen; one with a mixer, the mix too)
-          +    if (connected.slotClock) {
-          +      const form = $("slot-clock"), tempo = $("clock-bpm"), button = form.querySelector("button");
-          +      form.hidden = $("clock-help").hidden = false;
-          +      let running = false;
-          +      form.addEventListener("submit", (e) => {
-          +        e.preventDefault();
-          +        running = !running;
-          +        send({ type: "slot_clock", bpm: running ? tempo.valueAsNumber : null });
-          +        tempo.disabled = running;
-          +        button.textContent = running ? "Stop sync" : "Start sync";
-          +        button.setAttribute("aria-pressed", String(running));
-          +      });
-          +    }
-               status("Ready");
-               send({ type: "list_builds" });
-             } catch (e) {
-          diff --git a/ui/index.html b/ui/index.html
-          index 568217e..6dce7a2 100644
-          --- a/ui/index.html
-          +++ b/ui/index.html
-          @@ -18,7 +18,7 @@
-               <div id="status" role="status">Starting…</div>
-               <button id="midi" type="button" data-state="off" aria-label="MIDI controller">midi</button>
-               <button id="theme" type="button" aria-label="Switch between light and dark">dark</button>
-          -    <a id="source" class="button" href="https://github.com/kamil-in/luka" target="_blank" rel="noopener" aria-label="Luka's source code on GitHub">source</a>
-          +    <a id="source" class="button" href="https://github.com/NewNodeGames/luka-piluka" target="_blank" rel="noopener" aria-label="Luka's source code on GitHub">source</a>
-             </header>
-           
-             <!-- the firmware list, behind the menu button -->
-          @@ -35,7 +35,19 @@
-             </aside>
-           
-             <main>
-          -    <!-- the stage (the chosen firmware, big) on the left; on the right the slots, knobs and buttons; the keys under the buttons -->
-          +    <section id="rack" aria-labelledby="rack-title">
-          +      <div class="rack-header">
-          +        <h2 id="rack-title">Firmware slots</h2>
-          +        <form id="slot-clock" hidden>
-          +          <label for="clock-bpm">MIDI clock</label>
-          +          <input id="clock-bpm" type="number" min="30" max="300" step="1" value="120" required aria-label="Clock tempo in BPM" aria-describedby="clock-help">
-          +          <span>BPM</span>
-          +          <button type="submit" aria-pressed="false">Start sync</button>
-          +        </form>
-          +      </div>
-          +      <div id="slots"></div>
-          +      <p id="clock-help" hidden>Set compatible firmwares to external MIDI clock, then start sync.</p>
-          +    </section>
-               <div id="device" aria-label="FM-1">
-                 <div id="stage" class="empty">
-                   <h3 id="stage-name"></h3>
-          @@ -43,7 +55,6 @@
-                     <button id="stage-choose" class="choose" type="button">choose firmware</button></div>
-                 </div>
-                 <div id="side">
-          -        <div id="slots"></div>
-                   <div class="knobs">
-                     <div class="knob" data-pot="4" data-label="master"></div>
-                     <div class="knob" data-enc="0" data-label="select"></div>
-          diff --git a/ui/style.css b/ui/style.css
-          index ed84133..99d0372 100644
-          --- a/ui/style.css
-          +++ b/ui/style.css
-          @@ -88,7 +88,7 @@ body.menu #scrim { display: block; }
-           main { flex: 1; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 1600px; margin: 0 auto; padding: 22px 24px 28px; }
-           
-           /* the stage (the chosen firmware, big) on the left; the slots, knobs and buttons on the right; the keys under both */
-          -#device { --stage: clamp(260px, min(calc(100vh - 230px), calc(min(100vw, 1600px) - 620px)), 1000px); display: grid; grid-template-columns: var(--stage) 546px; gap: 16px 24px; align-items: stretch; align-self: center; margin-block: auto; }
-          +#device { --stage: clamp(260px, min(calc(100vh - 230px), calc(min(100vw, 1600px) - 620px)), 520px); display: grid; grid-template-columns: var(--stage) 546px; gap: 16px 24px; align-items: stretch; align-self: center; margin-block: auto; }
-           #stage { min-width: 0; }
-           #stage-name { height: 36px; line-height: 30px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-           #stage .glass { position: relative; }
-          @@ -100,12 +100,21 @@ main { flex: 1; display: flex; flex-direction: column; gap: 18px; width: 100%; m
-           /* a firmware from last time, waiting for the click that lets the page make sound: its play button */
-           #stage .choose.resume { display: block; padding: 8px 22px; font-size: 16px; background: var(--signal); border-color: var(--signal); color: #1c1c1c; }
-           #stage .choose.resume:hover { background: #f0eee9; border-color: #f0eee9; }
-          -#side { min-width: 0; display: grid; grid-template-rows: auto auto auto minmax(90px, 1fr); gap: 20px; padding-top: 36px; }
-          +#side { min-width: 0; display: grid; grid-template-rows: auto auto minmax(90px, 1fr); gap: 20px; padding-top: 36px; }
-           /* (the chosen screen is empty, or its firmware stopped: nothing on the panel does anything) */
-           #device.locked:not(.mixing) .knobs, #device.locked .buttons, #device.locked #keys { opacity: .3; pointer-events: none; }
-           /* (the mix chosen: the knobs are the mixer's, whatever the firmware; buttons and keys stay with the screen chosen before) */
-          -@media (max-width: 760px) { #device { grid-template-columns: minmax(0, 1fr); } #side { width: 100%; } #stage { width: 100%; } #side { padding-top: 0; } }
-          -#slots { display: grid; grid-template-columns: repeat(var(--boxes, 4), 100px); justify-content: space-between; }
-          +@media (max-width: 880px) { #device { grid-template-columns: minmax(0, 1fr); } #side { width: 100%; } #stage { width: 100%; } #side { padding-top: 0; } }
-          +#rack { width: 100%; max-width: 1090px; align-self: center; padding: 12px; border: var(--line) solid var(--mute); }
-          +.rack-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-          +#rack-title { margin: 0; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
-          +#slot-clock:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; }
-          +#slot-clock input { width: 60px; font: inherit; padding: 4px; border: var(--line) solid var(--mute); color: var(--ink); background: var(--paper); }
-          +#slot-clock button { padding: 4px 8px; }
-          +#slot-clock button[aria-pressed="true"] { background: var(--signal); color: #1c1c1c; }
-          +#clock-help { font-size: 13px; margin: 8px 0 0; }
-          +#slots { display: grid; grid-template-columns: repeat(var(--boxes, 4), minmax(0, 1fr)); gap: 10px; }
-          +.slot:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
-           .slot { margin: 0; padding: 5px; border: var(--line) solid var(--ink); cursor: pointer; min-width: 0; }
-           .slot.selected { border-color: var(--signal); box-shadow: 0 0 0 var(--line) var(--signal); }
-           .slot .glass { position: relative; }
-          @@ -225,10 +234,12 @@ kbd { font: inherit; color: var(--ink); border: 1px solid var(--mute); padding:
-             #device { width: 100%; }
-             #slots { grid-template-columns: repeat(var(--boxes, 4), minmax(0, 1fr)); gap: 6px; }
-             .slot { padding: 4px; }
-          -  .slot canvas { width: 100%; height: auto; aspect-ratio: 1; }
-          +  .slot canvas { width: min(100%, 86px); height: auto; aspect-ratio: 1; }
-             .slot .choose { font-size: 11px; padding: 3px 5px; }
-             .slot .ctl { gap: 6px; flex-wrap: wrap; }
-             .knobs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 2px; }
-             .buttons { grid-template-columns: minmax(0, 1fr) 6px repeat(6, minmax(0, 1fr)); gap: 4px; }
-             .btn { font-size: 12px; }
-           }
-          +
-          +@media (max-width: 420px) { #slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-          diff --git a/ui/web/native-worklet.js b/ui/web/native-worklet.js
-          index 34d8c3f..4027c9d 100644
-          --- a/ui/web/native-worklet.js
-          +++ b/ui/web/native-worklet.js
-          @@ -1,3 +1,5 @@
-          +import { SlotClock } from "./slot-clock.js";
-          +
-           // A second kind of player for the web client: a firmware's own browser build. Some
-           // firmware authors compile their source straight to WebAssembly against a stand-in for the
-           // FM-1 and publish it; that runs many times lighter than emulating the chip the firmware
-          @@ -76,7 +78,7 @@ const LIT = 0.08, MID = 0.05, DIM = 0.02;
-           /// A USB-MIDI packet: the code index (the status's high nibble), then status, data1, data2.
-           function midiIn(f) {
-             if (!f) return null;
-          -  const packet = (st, d1, d2) => (((st >> 4) & 15) | st << 8 | d1 << 16 | d2 << 24) >>> 0;
-          +  const packet = (st, d1, d2) => ((st >= 0xf8 ? 15 : (st >> 4) & 15) | st << 8 | d1 << 16 | d2 << 24) >>> 0;
-             if (f.length === 1) return (st, d1, d2) => f(packet(st, d1, d2));
-             if (f.length === 2) return (st, d1, d2) => f(0, packet(st, d1, d2));
-             return (st, d1, d2) => f(st, d1, d2);
-          @@ -806,7 +808,8 @@ class Native extends AudioWorkletProcessor {
-                 }
-                 case "stop": this.stop(true); break;
-                 case "dispose": this.stop(true); this.gone = true; break; // (the page is done with this node)
-          -      case "pause": if (this.x) this.hold(!!data.paused); break;
-          +      case "slot_clock": this.slotClock.update(data); break;
-          +      case "pause": if (data.paused) this.slotClock.pause(this.clockMidi); if (this.x) this.hold(!!data.paused); break;
-                 case "input": this.input(data.input); break;
-                 case "stats":
-                   this.port.postMessage({ type: "stats", stats: { ...this.stats, load: Math.round(100 * this.stats.busyMs / (1000 * this.stats.blocks * 128 / sampleRate || 1)) } });
-          @@ -963,12 +966,16 @@ class Native extends AudioWorkletProcessor {
-               else if (this.writes !== this.saved && currentTime - this.writesAt >= SAVE_AFTER) this.keep();
-             }
-           
-          +  slotClock = new SlotClock();
-          +  clockMidi = (status) => this.input({ type: "midi", bytes: [status, 0, 0] });
-          +
-             process(_inputs, outputs) {
-               if (this.gone) return false; // (lets the browser drop this processor)
-               const [left, right] = outputs[0], x = this.x;
-               this.stats.blocks++;
-          -    if (!x || this.paused) return true;
-               try {
-          +      this.slotClock.render(currentFrame, left.length, !!x && !this.paused, this.clockMidi);
-          +      if (!x || this.paused) return true;
-                 if (!this.mp && this.queue.length && this.now() - this.nextOk >= 0) {
-                   this.queue.shift()();
-                   this.nextOk = this.now() + HOLD_MS;
-          diff --git a/ui/web/player-worklet.js b/ui/web/player-worklet.js
-          index df6bfbe..ecb75ce 100644
-          --- a/ui/web/player-worklet.js
-          +++ b/ui/web/player-worklet.js
-          @@ -1,3 +1,5 @@
-          +import { SlotClock } from "./slot-clock.js";
-          +
-           // The web client's player, in the audio thread: what the native Session is on a desktop,
-           // with the sound card as its clock. For each block of audio the browser asks for (128
-           // frames), the machine (crates/fma-wasm) is run for the time that block stands for and its
-          @@ -144,7 +146,8 @@ class Player extends AudioWorkletProcessor {
-                 }
-                 case "stop": this.stop(true); break;
-                 case "dispose": this.stop(true); this.gone = true; break; // (the page is done with this node)
-          -      case "pause": this.paused = !!data.paused; break;
-          +      case "slot_clock": this.slotClock.update(data); break;
-          +      case "pause": if (data.paused) this.slotClock.pause(this.clockMidi); this.paused = !!data.paused; break;
-                 case "input": {
-                   if (!this.running) break;
-                   const [ptr, len] = this.put(ascii(JSON.stringify(data.input)));
-          @@ -194,11 +197,15 @@ class Player extends AudioWorkletProcessor {
-               this.keep(false);
-             }
-           
-          +  slotClock = new SlotClock();
-          +  clockMidi = (status) => this.told({ type: "input", input: { type: "midi", bytes: [status] } });
-          +
-             process(_inputs, outputs) {
-               if (this.gone) return false; // (lets the browser drop this processor)
-               const [left, right] = outputs[0];
-               if (this.running && !this.paused) {
-                 try {
-          +        this.slotClock.render(currentFrame, left.length, true, this.clockMidi);
-                   this.tick(left.length);
-                 } catch (e) {
-                   this.running = false;
-          diff --git a/ui/web/slot-clock.js b/ui/web/slot-clock.js
-          new file mode 100644
-          index 0000000..84bef09
-          --- /dev/null
-          +++ b/ui/web/slot-clock.js
-          @@ -0,0 +1,32 @@
-          +// MIDI clock is 24 pulses per quarter note. Every worklet derives its pulses
-          +// from the same audio frame origin, without timers or accumulating drift.
-          +export class SlotClock {
-          +  active = null;
-          +  pending = null;
-          +  started = false;
-          +
-          +  update(command) { this.pending = command; }
-          +
-          +  render(frame, length, ready, emit) {
-          +    const end = frame + length;
-          +    if (this.pending && this.pending.frame < end) {
-          +      if (this.started && ready) emit(0xfc);
-          +      this.started = false;
-          +      this.active = this.pending.period ? this.pending : null;
-          +      this.pending = null;
-          +    }
-          +    if (!ready || !this.active) return;
-          +    const { frame: origin, period } = this.active;
-          +    const first = Math.max(0, Math.ceil((frame - origin) / period));
-          +    for (let i = first; origin + i * period < end; i++) {
-          +      // Also start a newly loaded slot at the next shared quarter-note boundary.
-          +      if (!this.started && i % 24 === 0) { emit(0xfa); this.started = true; }
-          +      if (this.started) emit(0xf8);
-          +    }
-          +  }
-          +
-          +  pause(emit) {
-          +    if (this.started) emit(0xfc);
-          +    this.started = false;
-          +  }
-          +}
-          diff --git a/ui/web/transport-web.js b/ui/web/transport-web.js
-          index 38c446b..6975716 100644
-          --- a/ui/web/transport-web.js
-          +++ b/ui/web/transport-web.js
-          @@ -134,6 +134,7 @@ const remember = (mhz) => { try { localStorage.setItem("fma.clock", String(mhz))
-           export const SLOTS = 4;
-           
-           export async function connect({ onEvent, onFrame }) {
-          +  let slotClock = { type: "slot_clock", frame: 0, period: 0 }, bpm = null;
-             let context = null;     // the sound, once something has played
-             let bus = null;         // the mixer (mixbus.js), made with the sound
-             // (what the mixer is set to, kept before there is sound and given to the bus when it is made)
-          @@ -292,6 +293,8 @@ export async function connect({ onEvent, onFrame }) {
-                 };
-                 node.connect(gain).connect(bus.strip(slot)); // (its mute, then the mixer's strip for this slot)
-                 if (bytes) node.port.postMessage({ type: "module", bytes }, [bytes]);
-          +      if (bpm !== null && !slotClock.period) scheduleClock(bpm);
-          +      node.port.postMessage(slotClock);
-                 entry.node = node;
-                 entry.gain = gain;
-                 if (context.state !== "running") await context.resume();
-          @@ -352,8 +355,23 @@ export async function connect({ onEvent, onFrame }) {
-               return firmware;
-             };
-           
-          +  function scheduleClock(tempo) {
-          +    bpm = tempo;
-          +    if (!context) return;
-          +    slotClock = {
-          +      type: "slot_clock",
-          +      frame: Math.ceil((context.currentTime + 0.1) * context.sampleRate),
-          +      period: tempo === null ? 0 : context.sampleRate * 60 / (tempo * 24),
-          +    };
-          +    for (const slot of slots) slot?.node?.port.postMessage(slotClock);
-          +  }
-          +
-             async function run(c) {
-               switch (c.type) {
-          +      case "slot_clock":
-          +        if (c.bpm !== null && (!Number.isInteger(c.bpm) || c.bpm < 30 || c.bpm > 300)) throw new Error("Clock tempo must be 30–300 BPM");
-          +        scheduleClock(c.bpm);
-          +        break;
-                 case "list_library": onEvent({ type: "library", firmwares: await firmwares() }); break;
-                 case "resolve": onEvent({ type: "choose", release: await resolve(c.link) }); break;
-                 case "add": {
-          @@ -481,5 +499,5 @@ export async function connect({ onEvent, onFrame }) {
-             /// `stats`: how the players fared since the last ask (for measuring: see player-worklet.js).
-             /// `levels`: each slot's peak now, 0..1, after its volume (none before there is sound).
-             /// `mixer`: the bus's nodes, for a look from the console.
-          -  return { stats, send, slots: SLOTS, mixer: true, levels: () => bus ? bus.levels() : Array(SLOTS).fill(0), bus: () => bus };
-          +  return { stats, send, slots: SLOTS, mixer: true, slotClock: true, levels: () => bus ? bus.levels() : Array(SLOTS).fill(0), bus: () => bus };
-           }
+          base64 --decode <<'LUKA_PATCH' | gzip -dc > "$RUNNER_TEMP/luka.patch"
+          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
           LUKA_PATCH
           git apply --check "$RUNNER_TEMP/luka.patch"
           git apply "$RUNNER_TEMP/luka.patch"
