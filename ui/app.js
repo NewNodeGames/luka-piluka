@@ -73,6 +73,10 @@ function makeSlots(count, withMixer = false) {
       el("div", { className: "bar" }, el("span", { className: "num", textContent: String(n + 1) }), s.name),
       el("div", { className: "ctl" }, s.mute, s.stop));
     s.el.addEventListener("pointerdown", () => select(n));
+    s.el.tabIndex = 0;
+    s.el.addEventListener("keydown", (e) => {
+      if (e.target === s.el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(n); }
+    });
     return s;
   });
   // the mix, after the screens: its preview is the mixer drawn small
@@ -82,6 +86,10 @@ function makeSlots(count, withMixer = false) {
       el("div", { className: "glass" }, canvas),
       el("div", { className: "bar" }, el("span", { className: "num", textContent: String(count + 1) }), el("span", { className: "name", textContent: "mix" }))) };
     mixBox.el.addEventListener("pointerdown", () => setMixing(true));
+    mixBox.el.tabIndex = 0;
+    mixBox.el.addEventListener("keydown", (e) => {
+      if (e.target === mixBox.el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setMixing(true); }
+    });
   }
   $("slots").replaceChildren(...slots.map((s) => s.el), ...(mixBox ? [mixBox.el] : []));
   $("slots").style.setProperty("--boxes", String(count + (mixBox ? 1 : 0)));
@@ -99,7 +107,9 @@ function drawSlot(s) {
   s.el.classList.toggle("selected", s.n === selected && !mixing);
   s.el.classList.toggle("played", s.n === selected && mixing); // (the one the keys play while the mix is chosen)
   s.name.textContent = s.firmware ? s.firmware.repo : s.waiting ? s.waiting : s.loading ? "loading…" : "empty";
-  s.name.hidden = !busy;
+  s.name.title = s.name.textContent;
+  s.el.setAttribute("aria-label", `Slot ${s.n + 1}: ${s.name.textContent}`);
+  s.el.setAttribute("aria-current", String(s.n === selected && !mixing));
   // (a firmware from last time, waiting for the click that lets the page make sound: see `restore`)
   s.choose.hidden = busy && !s.waiting;
   s.el.classList.toggle("waiting", !!s.waiting);
@@ -108,7 +118,7 @@ function drawSlot(s) {
   s.mute.hidden = !s.firmware;
   s.mute.textContent = s.muted ? "unmute" : "mute";
   s.stop.hidden = !s.firmware;
-  s.stop.textContent = s.paused ? "play" : "stop";
+  s.stop.textContent = s.paused ? "resume" : "pause";
   if (s.n === selected) drawStage();
 }
 
@@ -598,6 +608,19 @@ if (transport) {
     send = connected.send;
     globalThis.fma = connected; // for a look from the console
     makeSlots(connected.slots || 1, !!connected.mixer); // (a transport that plays one firmware has one screen; one with a mixer, the mix too)
+    if (connected.slotClock) {
+      const form = $("slot-clock"), tempo = $("clock-bpm"), button = form.querySelector("button");
+      form.hidden = $("clock-help").hidden = false;
+      let running = false;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        running = !running;
+        send({ type: "slot_clock", bpm: running ? tempo.valueAsNumber : null });
+        tempo.disabled = running;
+        button.textContent = running ? "Stop sync" : "Start sync";
+        button.setAttribute("aria-pressed", String(running));
+      });
+    }
     status("Ready");
     send({ type: "list_builds" });
   } catch (e) {

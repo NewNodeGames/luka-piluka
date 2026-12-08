@@ -88,7 +88,7 @@ body.menu #scrim { display: block; }
 main { flex: 1; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 1600px; margin: 0 auto; padding: 22px 24px 28px; }
 
 /* the stage (the chosen firmware, big) on the left; the slots, knobs and buttons on the right; the keys under both */
-#device { --stage: clamp(260px, min(calc(100vh - 230px), calc(min(100vw, 1600px) - 620px)), 1000px); display: grid; grid-template-columns: var(--stage) 546px; gap: 16px 24px; align-items: stretch; align-self: center; margin-block: auto; }
+#device { --stage: clamp(260px, min(calc(100vh - 230px), calc(min(100vw, 1600px) - 620px)), 520px); display: grid; grid-template-columns: var(--stage) 546px; gap: 16px 24px; align-items: stretch; align-self: center; margin-block: auto; }
 #stage { min-width: 0; }
 #stage-name { height: 36px; line-height: 30px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #stage .glass { position: relative; }
@@ -100,12 +100,21 @@ main { flex: 1; display: flex; flex-direction: column; gap: 18px; width: 100%; m
 /* a firmware from last time, waiting for the click that lets the page make sound: its play button */
 #stage .choose.resume { display: block; padding: 8px 22px; font-size: 16px; background: var(--signal); border-color: var(--signal); color: #1c1c1c; }
 #stage .choose.resume:hover { background: #f0eee9; border-color: #f0eee9; }
-#side { min-width: 0; display: grid; grid-template-rows: auto auto auto minmax(90px, 1fr); gap: 20px; padding-top: 36px; }
+#side { min-width: 0; display: grid; grid-template-rows: auto auto minmax(90px, 1fr); gap: 20px; padding-top: 36px; }
 /* (the chosen screen is empty, or its firmware stopped: nothing on the panel does anything) */
 #device.locked:not(.mixing) .knobs, #device.locked .buttons, #device.locked #keys { opacity: .3; pointer-events: none; }
 /* (the mix chosen: the knobs are the mixer's, whatever the firmware; buttons and keys stay with the screen chosen before) */
-@media (max-width: 760px) { #device { grid-template-columns: minmax(0, 1fr); } #side { width: 100%; } #stage { width: 100%; } #side { padding-top: 0; } }
-#slots { display: grid; grid-template-columns: repeat(var(--boxes, 4), 100px); justify-content: space-between; }
+@media (max-width: 880px) { #device { grid-template-columns: minmax(0, 1fr); } #side { width: 100%; } #stage { width: 100%; } #side { padding-top: 0; } }
+#rack { width: 100%; max-width: 1090px; align-self: center; padding: 12px; border: var(--line) solid var(--mute); }
+.rack-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+#rack-title { margin: 0; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+#slot-clock:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+#slot-clock input { width: 60px; font: inherit; padding: 4px; border: var(--line) solid var(--mute); color: var(--ink); background: var(--paper); }
+#slot-clock button { padding: 4px 8px; }
+#slot-clock button[aria-pressed="true"] { background: var(--signal); color: #1c1c1c; }
+#clock-help { font-size: 13px; margin: 8px 0 0; }
+#slots { display: grid; grid-template-columns: repeat(var(--boxes, 4), minmax(0, 1fr)); gap: 10px; }
+.slot:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 .slot { margin: 0; padding: 5px; border: var(--line) solid var(--ink); cursor: pointer; min-width: 0; }
 .slot.selected { border-color: var(--signal); box-shadow: 0 0 0 var(--line) var(--signal); }
 .slot .glass { position: relative; }
@@ -225,10 +234,12 @@ kbd { font: inherit; color: var(--ink); border: 1px solid var(--mute); padding: 
   #device { width: 100%; }
   #slots { grid-template-columns: repeat(var(--boxes, 4), minmax(0, 1fr)); gap: 6px; }
   .slot { padding: 4px; }
-  .slot canvas { width: 100%; height: auto; aspect-ratio: 1; }
+  .slot canvas { width: min(100%, 86px); height: auto; aspect-ratio: 1; }
   .slot .choose { font-size: 11px; padding: 3px 5px; }
   .slot .ctl { gap: 6px; flex-wrap: wrap; }
   .knobs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 2px; }
   .buttons { grid-template-columns: minmax(0, 1fr) 6px repeat(6, minmax(0, 1fr)); gap: 4px; }
   .btn { font-size: 12px; }
 }
+
+@media (max-width: 420px) { #slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

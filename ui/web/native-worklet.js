@@ -1,3 +1,5 @@
+import { SlotClock } from "./slot-clock.js";
+
 // A second kind of player for the web client: a firmware's own browser build. Some
 // firmware authors compile their source straight to WebAssembly against a stand-in for the
 // FM-1 and publish it; that runs many times lighter than emulating the chip the firmware
@@ -76,7 +78,7 @@ const LIT = 0.08, MID = 0.05, DIM = 0.02;
 /// A USB-MIDI packet: the code index (the status's high nibble), then status, data1, data2.
 function midiIn(f) {
   if (!f) return null;
-  const packet = (st, d1, d2) => (((st >> 4) & 15) | st << 8 | d1 << 16 | d2 << 24) >>> 0;
+  const packet = (st, d1, d2) => ((st >= 0xf8 ? 15 : (st >> 4) & 15) | st << 8 | d1 << 16 | d2 << 24) >>> 0;
   if (f.length === 1) return (st, d1, d2) => f(packet(st, d1, d2));
   if (f.length === 2) return (st, d1, d2) => f(0, packet(st, d1, d2));
   return (st, d1, d2) => f(st, d1, d2);
@@ -806,7 +808,8 @@ class Native extends AudioWorkletProcessor {
       }
       case "stop": this.stop(true); break;
       case "dispose": this.stop(true); this.gone = true; break; // (the page is done with this node)
-      case "pause": if (this.x) this.hold(!!data.paused); break;
+      case "slot_clock": this.slotClock.update(data); break;
+      case "pause": if (data.paused) this.slotClock.pause(this.clockMidi); if (this.x) this.hold(!!data.paused); break;
       case "input": this.input(data.input); break;
       case "stats":
         this.port.postMessage({ type: "stats", stats: { ...this.stats, load: Math.round(100 * this.stats.busyMs / (1000 * this.stats.blocks * 128 / sampleRate || 1)) } });
@@ -963,12 +966,16 @@ class Native extends AudioWorkletProcessor {
     else if (this.writes !== this.saved && currentTime - this.writesAt >= SAVE_AFTER) this.keep();
   }
 
+  slotClock = new SlotClock();
+  clockMidi = (status) => this.input({ type: "midi", bytes: [status, 0, 0] });
+
   process(_inputs, outputs) {
     if (this.gone) return false; // (lets the browser drop this processor)
     const [left, right] = outputs[0], x = this.x;
     this.stats.blocks++;
-    if (!x || this.paused) return true;
     try {
+      this.slotClock.render(currentFrame, left.length, !!x && !this.paused, this.clockMidi);
+      if (!x || this.paused) return true;
       if (!this.mp && this.queue.length && this.now() - this.nextOk >= 0) {
         this.queue.shift()();
         this.nextOk = this.now() + HOLD_MS;

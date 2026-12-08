@@ -18,7 +18,7 @@
     <div id="status" role="status">Starting…</div>
     <button id="midi" type="button" data-state="off" aria-label="MIDI controller">midi</button>
     <button id="theme" type="button" aria-label="Switch between light and dark">dark</button>
-    <a id="source" class="button" href="https://github.com/kamil-in/luka" target="_blank" rel="noopener" aria-label="Luka's source code on GitHub">source</a>
+    <a id="source" class="button" href="https://github.com/NewNodeGames/luka-piluka" target="_blank" rel="noopener" aria-label="Luka's source code on GitHub">source</a>
   </header>
 
   <!-- the firmware list, behind the menu button -->
@@ -35,7 +35,19 @@
   </aside>
 
   <main>
-    <!-- the stage (the chosen firmware, big) on the left; on the right the slots, knobs and buttons; the keys under the buttons -->
+    <section id="rack" aria-labelledby="rack-title">
+      <div class="rack-header">
+        <h2 id="rack-title">Firmware slots</h2>
+        <form id="slot-clock" hidden>
+          <label for="clock-bpm">MIDI clock</label>
+          <input id="clock-bpm" type="number" min="30" max="300" step="1" value="120" required aria-label="Clock tempo in BPM" aria-describedby="clock-help">
+          <span>BPM</span>
+          <button type="submit" aria-pressed="false">Start sync</button>
+        </form>
+      </div>
+      <div id="slots"></div>
+      <p id="clock-help" hidden>Set compatible firmwares to external MIDI clock, then start sync.</p>
+    </section>
     <div id="device" aria-label="FM-1">
       <div id="stage" class="empty">
         <h3 id="stage-name"></h3>
@@ -43,7 +55,6 @@
           <button id="stage-choose" class="choose" type="button">choose firmware</button></div>
       </div>
       <div id="side">
-        <div id="slots"></div>
         <div class="knobs">
           <div class="knob" data-pot="4" data-label="master"></div>
           <div class="knob" data-enc="0" data-label="select"></div>

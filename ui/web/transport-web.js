@@ -134,6 +134,7 @@ const remember = (mhz) => { try { localStorage.setItem("fma.clock", String(mhz))
 export const SLOTS = 4;
 
 export async function connect({ onEvent, onFrame }) {
+  let slotClock = { type: "slot_clock", frame: 0, period: 0 }, bpm = null;
   let context = null;     // the sound, once something has played
   let bus = null;         // the mixer (mixbus.js), made with the sound
   // (what the mixer is set to, kept before there is sound and given to the bus when it is made)
@@ -292,6 +293,8 @@ export async function connect({ onEvent, onFrame }) {
       };
       node.connect(gain).connect(bus.strip(slot)); // (its mute, then the mixer's strip for this slot)
       if (bytes) node.port.postMessage({ type: "module", bytes }, [bytes]);
+      if (bpm !== null && !slotClock.period) scheduleClock(bpm);
+      node.port.postMessage(slotClock);
       entry.node = node;
       entry.gain = gain;
       if (context.state !== "running") await context.resume();
@@ -352,8 +355,23 @@ export async function connect({ onEvent, onFrame }) {
     return firmware;
   };
 
+  function scheduleClock(tempo) {
+    bpm = tempo;
+    if (!context) return;
+    slotClock = {
+      type: "slot_clock",
+      frame: Math.ceil((context.currentTime + 0.1) * context.sampleRate),
+      period: tempo === null ? 0 : context.sampleRate * 60 / (tempo * 24),
+    };
+    for (const slot of slots) slot?.node?.port.postMessage(slotClock);
+  }
+
   async function run(c) {
     switch (c.type) {
+      case "slot_clock":
+        if (c.bpm !== null && (!Number.isInteger(c.bpm) || c.bpm < 30 || c.bpm > 300)) throw new Error("Clock tempo must be 30–300 BPM");
+        scheduleClock(c.bpm);
+        break;
       case "list_library": onEvent({ type: "library", firmwares: await firmwares() }); break;
       case "resolve": onEvent({ type: "choose", release: await resolve(c.link) }); break;
       case "add": {
@@ -481,5 +499,5 @@ export async function connect({ onEvent, onFrame }) {
   /// `stats`: how the players fared since the last ask (for measuring: see player-worklet.js).
   /// `levels`: each slot's peak now, 0..1, after its volume (none before there is sound).
   /// `mixer`: the bus's nodes, for a look from the console.
-  return { stats, send, slots: SLOTS, mixer: true, levels: () => bus ? bus.levels() : Array(SLOTS).fill(0), bus: () => bus };
+  return { stats, send, slots: SLOTS, mixer: true, slotClock: true, levels: () => bus ? bus.levels() : Array(SLOTS).fill(0), bus: () => bus };
 }

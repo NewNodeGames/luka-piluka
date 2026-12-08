@@ -1,3 +1,5 @@
+import { SlotClock } from "./slot-clock.js";
+
 // The web client's player, in the audio thread: what the native Session is on a desktop,
 // with the sound card as its clock. For each block of audio the browser asks for (128
 // frames), the machine (crates/fma-wasm) is run for the time that block stands for and its
@@ -144,7 +146,8 @@ class Player extends AudioWorkletProcessor {
       }
       case "stop": this.stop(true); break;
       case "dispose": this.stop(true); this.gone = true; break; // (the page is done with this node)
-      case "pause": this.paused = !!data.paused; break;
+      case "slot_clock": this.slotClock.update(data); break;
+      case "pause": if (data.paused) this.slotClock.pause(this.clockMidi); this.paused = !!data.paused; break;
       case "input": {
         if (!this.running) break;
         const [ptr, len] = this.put(ascii(JSON.stringify(data.input)));
@@ -194,11 +197,15 @@ class Player extends AudioWorkletProcessor {
     this.keep(false);
   }
 
+  slotClock = new SlotClock();
+  clockMidi = (status) => this.told({ type: "input", input: { type: "midi", bytes: [status] } });
+
   process(_inputs, outputs) {
     if (this.gone) return false; // (lets the browser drop this processor)
     const [left, right] = outputs[0];
     if (this.running && !this.paused) {
       try {
+        this.slotClock.render(currentFrame, left.length, true, this.clockMidi);
         this.tick(left.length);
       } catch (e) {
         this.running = false;
