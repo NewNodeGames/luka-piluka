@@ -9,7 +9,9 @@
 Pick a firmware, and it plays with the device's real screen, keys, knobs and sound. Load up to **four at once**,
 each on a screen of its own, and jam: a drone under a drum machine under a lead, all running together.
 
-### [▶ Open Luka: kamil-in.github.io/luka](https://newnodegames.github.io/luka-piluka/)
+*Modified version adding clock synchronization between slots and other features.
+
+### [▶ Open Luka: newnodegames.github.io/luka-piluka](https://newnodegames.github.io/luka-piluka/)
 
 No install, no account, nothing to download first. Best in **Chrome or Edge** on a computer. Works with a
 **MIDI keyboard or controller** too, if you have one.
